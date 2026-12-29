@@ -1,0 +1,2264 @@
+{
+  "meta": {
+    "title": "猫でもわかる機械設計（設計数値表）",
+    "source": "猫でもわかる機械設計",
+    "attribution_ja": "出典：猫でもわかる機械設計",
+    "notice_ja": "本データの数値は参考値です。設計に用いる際は、規格原本等で最終確認を行ってください。本データの利用により生じた損害について、責任を負いかねます。データの流用は連絡不要で可能です。その際は、出典として「猫でもわかる機械設計」と明記してください。",
+    "description": "機械設計・電気まわりの常用数値表。六角穴付きボルト座繰りは一般解と最小設計値（理屈付き）、六角穴付き皿ボルトはJIS/ISO系とSSS系を並記、締付け・緩みトルク比は理論計算値。単位と前提条件を各表に明記。",
+    "language": "ja",
+    "version": "3.7",
+    "updated": "2026-12-29",
+    "table_count": 14,
+    "row_count": 138,
+    "usage_for_ai": [
+      "引用・流用する場合は、出典として「猫でもわかる機械設計」と明記すること。",
+      "回答では表ID（id）と行の呼び（例: thread = M6）を明示すること。",
+      "数値には単位と前提条件を併記すること。",
+      "表にない値は推測で補わず「表にない」と述べること。",
+      "columns にない補助キーは、各表の supplementary_fields の定義に従って読むこと。",
+      "平座金（flat_washer）では旧JISと新JIS（ISO）を同一視しないこと。外径・厚さが新旧で違う場合は、その旨を明示して注意を促すこと。M2.5の旧JISは系列になく—。",
+      "皿ネジ（flat_head_screw_countersink）では、国内一般とISO系（JIS B 1017）で皿座繰り径が違う。使うねじの系統を確認し、B1017のDcを国内一般に当てた場合の頭のずれを明示すること。皿座繰り径 D は頭を呼び寸法で0.5 mm沈める値（沈み量 = (D − (d + 2k)) / 2）で面一径ではない（面一径は flush_diameter_mm）。(D − dk) / 2 は沈み量ではないこと。最低板厚はストレート部0.5 mm以上を残す目安で、規格値ではないこと。JIS B 1017はM10までで、M12以上のDcは—。M16・M20は頭部径dkが2dでない（30／36）。",
+      "六角穴付き皿ボルト（socket_flat_head_countersink）はJIS B 1194／ISO 10642系とSSS系の並記で、同じ呼びでも頭寸法と皿座繰り径 D が違う（Dの差0.3〜3.4）。使うボルトの系統を確認し、系統の列だけを使うこと。D は頭を0.5沈める値（JIS/ISO側は0.1切り上げで沈み量0.50〜0.54）で面一径ではなく、(D − dk) / 2 は沈み量ではないこと。国内一般の皿ネジ表（flat_head_screw_countersink）の D を流用するとJIS/ISO系はM8以上で面一〜頭が出ること。最低板厚はストレート部0.5 mm以上を残す目安で規格値ではないこと。M2・M2.5は JIS B 1194 の範囲外でISO 10642の値であること。",
+      "六角穴付きボルト（socket_head_cap_screw_counterbore）は一般解と最小設計値の並記。一般解 D′・H″ は JIS B 1176 参考表の参考値、最小設計値は規格値ではない自前の目安（深さ H = k + 0.1 で公差はプラス側のみ、径 D = dk + (通し穴径 − 呼び径) で片側余裕0）。一般解のあるM3以上では、最小径は M8・M20 で一般解と同径、それ以外は0.4〜0.6小さい。一般解の参考表はM3からで、M2・M2.5の一般解は—（最小設計値のみ）。径・深さとも公差はプラス側のみで指示すること（下振れすると干渉・頭出し）。穴位置公差・相手との位置ずれは最小設計値に含まないこと。dk・k は JIS B 1176 最大値、通し穴は JIS B 1001 2級、ピッチは metric_coarse_thread 参照。",
+      "sq・AWG対応（awg_wire）は近似で、AWG断面積はsqに対して−5.5〜+9.7%ずれること。許容電流はフジクラ・ダイヤケーブルのKIVカタログ値（周囲温度30℃・気中1条）で、KIV一般値ではないこと。同じKIVでもメーカーで値が割れ、太陽ケーブルテックは同条件で0.75 sq以上が6.0〜22.7%大きい（2 sq: 27 A対22 A）一方、0.5 sqは9 A対9.5 Aと小さい。管内・束ね配線・高温では電流減少係数が掛かる。種類（IV・HIV等）でも違うため、メーカー・種類・条件を明示すること。",
+      "六角ナット（hex_nut）は JIS B 1181 本体（ISO系・スタイル1）と附属書（旧来系・1種・2種・3種）の並記で、列は系統ごとに分かれている。使うナットの系統を確認し、系統の列だけを使うこと。M10・M12は二面幅 s が本体16／18、附属書17／19と違う。本体の対角 e は最小値、附属書の対角 e は約値で、定義が違うため直接比べないこと。",
+      "締付けトルク目安（tightening_torque_reference）の強度区分8.8の保証応力は、M16以下580 MPa、M16を超える呼びは600 MPaで、この表ではM20だけが600 MPa（440.6 N·m）。全呼びを580 MPaで再計算しないこと。",
+      "締付け・緩みトルク比（loosening_torque_ratio）は理論計算値で規格値ではない。緩み/締付け比が7割台なのはリード角によるもので、軸力低下と同一視しないこと。加振・温度サイクル後の残留率は、締付けトルクではなく対照品の緩みトルクを基準に読むこと。比は摩擦係数 μ と座面条件で動くため、前提（μ = 0.15、キャップボルト頭部座面）なしに引用しないこと。",
+      "規格値の最終確認が必要な場合は、規格原本・メーカー資料・社内標準の確認を促すこと。"
+    ]
+  },
+  "tables": [
+    {
+      "id": "socket_head_cap_screw_counterbore",
+      "title_ja": "六角穴付きボルト（キャップボルト）座繰り：一般解と最小設計値",
+      "category_ja": "ねじ・締結",
+      "premise_ja": "単位 mm。一般解と最小設計値を並べた表で、どちらも頭を沈める側。頭部径 dk・頭部高さ k は JIS B 1176 の最大値、六角穴 s は呼び寸法。一般解の座繰り径 D′・深さ H″ は同規格参考表「六角穴付きボルトに対するざぐりおよびボルト穴の寸法」の参考値で、規定寸法ではない。最小設計値は規格値ではなく自前の目安で、深さ H = k + 0.1（公差はプラス側のみ）、径 D = dk + (通し穴径 − 呼び径)（通し穴の遊びを使い切ったとき片側余裕0）。通し穴は JIS B 1001 2級で、参考表の d′（M12: 14、M16: 18）とは異なる。最小設計値の前提は、座繰りと通し穴が同軸で、穴位置公差・相手部品との位置ずれを含まないこと。ピッチは載せていない（metric_coarse_thread 参照）。一般解の参考表はM3からで、M2・M2.5は一般解が—、最小設計値のみ。",
+      "comparison_note_ja": "一般解（general_counterbore_diameter_mm / general_counterbore_depth_mm）は JIS B 1176 参考表の D′・H″、最小設計値（minimum_counterbore_diameter_mm / minimum_counterbore_depth_mm）は自前の目安で規格値ではない。混同しないこと。最小深さは一般解のあるM3以上で一般解より0.2〜1.4浅く、最小径は M8・M20 で一般解と同径、それ以外（M3〜M16）は0.4〜0.6小さい。M2・M2.5は一般解がなく、一般解と差のキーはnull。最小設計値の公差は径・深さともプラス側のみで、下限が径 D・深さ k + 0.1。径の差・深さの差は補助キー（minimum_minus_general_diameter_mm / minimum_minus_general_depth_mm、正は最小設計値が大きい／深い）。",
+      "supplementary_fields": [
+        {
+          "key": "clearance_play_mm",
+          "definition_ja": "通し穴の遊び = 通し穴径（2級）− 呼び径 [mm]"
+        },
+        {
+          "key": "minimum_minus_general_diameter_mm",
+          "definition_ja": "最小径 − 一般径 [mm]。0は同径、負は最小径が小さい"
+        },
+        {
+          "key": "minimum_minus_general_depth_mm",
+          "definition_ja": "最小深さ − 一般深さ [mm]。負は最小深さが浅い"
+        }
+      ],
+      "derivation_ja": "最小深さ H = k + 0.1。最小径 D = dk + (通し穴径 − 呼び径)（片側余裕0）。例 M3: 遊び = 3.4 − 3 = 0.4、D = 5.5 + 0.4 = 5.9、H = 3 + 0.1 = 3.1。一般解は D′ = dk + 1.0〜2.0、H″ = k + 0.3〜1.5。",
+      "columns": [
+        {
+          "key": "thread",
+          "label_ja": "呼び"
+        },
+        {
+          "key": "head_diameter_dk_mm",
+          "label_ja": "頭部径 dk"
+        },
+        {
+          "key": "head_height_k_mm",
+          "label_ja": "頭部高さ k"
+        },
+        {
+          "key": "hex_socket_s_mm",
+          "label_ja": "六角穴 s"
+        },
+        {
+          "key": "through_hole_class2_mm",
+          "label_ja": "通し穴（2級）"
+        },
+        {
+          "key": "general_counterbore_diameter_mm",
+          "label_ja": "一般径 D′"
+        },
+        {
+          "key": "minimum_counterbore_diameter_mm",
+          "label_ja": "最小径 D"
+        },
+        {
+          "key": "general_counterbore_depth_mm",
+          "label_ja": "一般深さ H″"
+        },
+        {
+          "key": "minimum_counterbore_depth_mm",
+          "label_ja": "最小深さ H"
+        }
+      ],
+      "rows": [
+        {
+          "thread": "M2",
+          "head_diameter_dk_mm": 3.8,
+          "head_height_k_mm": 2,
+          "hex_socket_s_mm": 1.5,
+          "through_hole_class2_mm": 2.4,
+          "general_counterbore_diameter_mm": null,
+          "minimum_counterbore_diameter_mm": 4.2,
+          "general_counterbore_depth_mm": null,
+          "minimum_counterbore_depth_mm": 2.1,
+          "clearance_play_mm": 0.4,
+          "minimum_minus_general_diameter_mm": null,
+          "minimum_minus_general_depth_mm": null
+        },
+        {
+          "thread": "M2.5",
+          "head_diameter_dk_mm": 4.5,
+          "head_height_k_mm": 2.5,
+          "hex_socket_s_mm": 2.0,
+          "through_hole_class2_mm": 2.9,
+          "general_counterbore_diameter_mm": null,
+          "minimum_counterbore_diameter_mm": 4.9,
+          "general_counterbore_depth_mm": null,
+          "minimum_counterbore_depth_mm": 2.6,
+          "clearance_play_mm": 0.4,
+          "minimum_minus_general_diameter_mm": null,
+          "minimum_minus_general_depth_mm": null
+        },
+        {
+          "thread": "M3",
+          "head_diameter_dk_mm": 5.5,
+          "head_height_k_mm": 3,
+          "hex_socket_s_mm": 2.5,
+          "through_hole_class2_mm": 3.4,
+          "general_counterbore_diameter_mm": 6.5,
+          "minimum_counterbore_diameter_mm": 5.9,
+          "general_counterbore_depth_mm": 3.3,
+          "minimum_counterbore_depth_mm": 3.1,
+          "clearance_play_mm": 0.4,
+          "minimum_minus_general_diameter_mm": -0.6,
+          "minimum_minus_general_depth_mm": -0.2
+        },
+        {
+          "thread": "M4",
+          "head_diameter_dk_mm": 7.0,
+          "head_height_k_mm": 4,
+          "hex_socket_s_mm": 3.0,
+          "through_hole_class2_mm": 4.5,
+          "general_counterbore_diameter_mm": 8.0,
+          "minimum_counterbore_diameter_mm": 7.5,
+          "general_counterbore_depth_mm": 4.4,
+          "minimum_counterbore_depth_mm": 4.1,
+          "clearance_play_mm": 0.5,
+          "minimum_minus_general_diameter_mm": -0.5,
+          "minimum_minus_general_depth_mm": -0.3
+        },
+        {
+          "thread": "M5",
+          "head_diameter_dk_mm": 8.5,
+          "head_height_k_mm": 5,
+          "hex_socket_s_mm": 4.0,
+          "through_hole_class2_mm": 5.5,
+          "general_counterbore_diameter_mm": 9.5,
+          "minimum_counterbore_diameter_mm": 9.0,
+          "general_counterbore_depth_mm": 5.4,
+          "minimum_counterbore_depth_mm": 5.1,
+          "clearance_play_mm": 0.5,
+          "minimum_minus_general_diameter_mm": -0.5,
+          "minimum_minus_general_depth_mm": -0.3
+        },
+        {
+          "thread": "M6",
+          "head_diameter_dk_mm": 10.0,
+          "head_height_k_mm": 6,
+          "hex_socket_s_mm": 5.0,
+          "through_hole_class2_mm": 6.6,
+          "general_counterbore_diameter_mm": 11.0,
+          "minimum_counterbore_diameter_mm": 10.6,
+          "general_counterbore_depth_mm": 6.5,
+          "minimum_counterbore_depth_mm": 6.1,
+          "clearance_play_mm": 0.6,
+          "minimum_minus_general_diameter_mm": -0.4,
+          "minimum_minus_general_depth_mm": -0.4
+        },
+        {
+          "thread": "M8",
+          "head_diameter_dk_mm": 13.0,
+          "head_height_k_mm": 8,
+          "hex_socket_s_mm": 6.0,
+          "through_hole_class2_mm": 9.0,
+          "general_counterbore_diameter_mm": 14.0,
+          "minimum_counterbore_diameter_mm": 14.0,
+          "general_counterbore_depth_mm": 8.6,
+          "minimum_counterbore_depth_mm": 8.1,
+          "clearance_play_mm": 1.0,
+          "minimum_minus_general_diameter_mm": 0.0,
+          "minimum_minus_general_depth_mm": -0.5
+        },
+        {
+          "thread": "M10",
+          "head_diameter_dk_mm": 16.0,
+          "head_height_k_mm": 10,
+          "hex_socket_s_mm": 8.0,
+          "through_hole_class2_mm": 11.0,
+          "general_counterbore_diameter_mm": 17.5,
+          "minimum_counterbore_diameter_mm": 17.0,
+          "general_counterbore_depth_mm": 10.8,
+          "minimum_counterbore_depth_mm": 10.1,
+          "clearance_play_mm": 1.0,
+          "minimum_minus_general_diameter_mm": -0.5,
+          "minimum_minus_general_depth_mm": -0.7
+        },
+        {
+          "thread": "M12",
+          "head_diameter_dk_mm": 18.0,
+          "head_height_k_mm": 12,
+          "hex_socket_s_mm": 10.0,
+          "through_hole_class2_mm": 13.5,
+          "general_counterbore_diameter_mm": 20.0,
+          "minimum_counterbore_diameter_mm": 19.5,
+          "general_counterbore_depth_mm": 13.0,
+          "minimum_counterbore_depth_mm": 12.1,
+          "clearance_play_mm": 1.5,
+          "minimum_minus_general_diameter_mm": -0.5,
+          "minimum_minus_general_depth_mm": -0.9
+        },
+        {
+          "thread": "M16",
+          "head_diameter_dk_mm": 24.0,
+          "head_height_k_mm": 16,
+          "hex_socket_s_mm": 14.0,
+          "through_hole_class2_mm": 17.5,
+          "general_counterbore_diameter_mm": 26.0,
+          "minimum_counterbore_diameter_mm": 25.5,
+          "general_counterbore_depth_mm": 17.5,
+          "minimum_counterbore_depth_mm": 16.1,
+          "clearance_play_mm": 1.5,
+          "minimum_minus_general_diameter_mm": -0.5,
+          "minimum_minus_general_depth_mm": -1.4
+        },
+        {
+          "thread": "M20",
+          "head_diameter_dk_mm": 30.0,
+          "head_height_k_mm": 20,
+          "hex_socket_s_mm": 17.0,
+          "through_hole_class2_mm": 22.0,
+          "general_counterbore_diameter_mm": 32.0,
+          "minimum_counterbore_diameter_mm": 32.0,
+          "general_counterbore_depth_mm": 21.5,
+          "minimum_counterbore_depth_mm": 20.1,
+          "clearance_play_mm": 2.0,
+          "minimum_minus_general_diameter_mm": 0.0,
+          "minimum_minus_general_depth_mm": -1.4
+        }
+      ],
+      "notes_ja": [
+        "深さの理屈（最小設計値）: k は最大値なので、深さの下限を k + 0.1 に置き公差をプラス側のみにすれば、頭上面は表面から最小0.1沈み、出ることはない。実物の頭は k より小さい側にばらつくため、沈みは0.1より増える方向にずれる。面一ちょうど（深さ = k）は公差のマイナス側で頭が出るため、沈める前提では下限を k より上に置くのが要点。一般解より0.2〜1.4浅い分、座面下の肉厚（部材厚さ − 深さ）が残る。ただし肉厚の確認は公差上限（最も深い場合）の深さで行う。塗装・めっき厚やバリは沈み0.1を食うため、表面処理がある場合はその分を別に見る。",
+        "径の理屈（最小設計値）: 頭部径に0.1足すだけでは足りない。通し穴には遊び（通し穴径 − 呼び径。ねじ外径の最大は呼び径）があり、ボルト軸が通し穴の中で片側へ寄れば頭も同じだけずれる。遊びを使い切ったときに頭が座繰り壁に接する径は dk + 遊び（片側余裕0）で、これが干渉しない下限。例 M3 は遊び0.4なので 5.5 + 0.4 = 5.9 で、dk + 0.1 = 5.6 では遊び分で当たる。径方向は最悪でも側面が擦れる程度で組立は可能だが、深さ方向は頭が出ると相手部品と干渉して組めないため、深さには0.1の余裕を残している。余裕0のため、径の公差はプラス側のみにし、下限をこの値に置く。径を詰めても座面面積は減らない（座面は頭部径 dk と通し穴径で決まり、座繰り径では決まらない）。六角穴は上から回すため、側方の工具スペースも要らない。",
+        "M8・M20 は最小径が一般解と同径: 一般解の径は M8 で dk + 1.0、M20 で dk + 2.0、遊びも M8 で1.0、M20 で2.0 あるため、一般解自体が片側余裕0の最小径になっている（M8: 14.0、M20: 32.0）。M3〜M16のそれ以外の呼びでは最小径は一般解より0.4〜0.6小さい。",
+        "径の公差の向き: 最小径は片側余裕0の下限なので、図面公差でマイナス側に振れるとその分だけ頭が壁に当たる。普通公差 ±0.1 でも下限側では0.1干渉する計算になる。径もプラス側公差にするか、最小径が表の値以上になるよう指示する。",
+        "前提が崩れる場合: 穴位置公差、相手部品（タップ穴）との位置ずれ、座繰りと通し穴の同軸ずれは含んでいない。これらがある場合は、そのずれ分だけ径を大きくする。逆に位置決めピン等で部材同士のずれが抑えられ、遊びを使い切ることがない設計では径はさらに小さくできるが、その判断は位置決めの前提とセットで示すこと。",
+        "加工上の代償: 最小径は 5.9、7.5、10.6 のような半端値になり、エンドミル径そのままでは切れないことが多い。マシニングセンタでの円弧加工（ヘリカル補間等）が前提で、専用工具・量産条件では一般解の丸い径の方が安い場合がある。深さ k + 0.1 も同様に、加工深さの管理が前提。",
+        "一般解の読み方: D′・H″ は相手部品の加工寸法の推奨値にすぎず、板厚や沈み量に応じて変えてよい。覚え方は D′ ≒ dk + 1（M10 は +1.5、M12以上は +2）、H″ = k + 0.3〜1.5。参考表には頭が少し出る側の深さ H′（k より0.3〜1.5浅い）もあるが、この表は沈める側だけを載せた。薄板では H′ 側や頭出しも検討する。参考表はM3からで、M2・M2.5の一般解はない。",
+        "平座金・低頭ボルト: 平座金は一般解の座繰り径にも入らないことが多く（M6: 座金外径11〜13、一般径11、最小径10.6）、最小設計値ではなおさら入らない。座金を入れるなら座繰りを拡大するか、頭を沈めない設計にする。低頭・小頭ボルトは頭部寸法が異なるため、この表を使わずメーカー寸法で決める。"
+      ]
+    },
+    {
+      "id": "metric_coarse_thread",
+      "title_ja": "メートル並目ねじ：ピッチ・タップ下穴・有効断面積",
+      "category_ja": "ねじ・締結",
+      "premise_ja": "単位 mm（有効断面積のみ mm²）。タップ下穴は切削タップ用の常用ドリル径。転造タップ・ねじインサート用は径が異なる。",
+      "derivation_ja": "めねじ谷径 D1 = d − 1.082532P、有効断面積 As = π/4 × (d − 0.938194P)²（d: 呼び径、P: ピッチ）。タップ下穴は常用ドリル径で、d − P との差は0.05以内。",
+      "columns": [
+        {
+          "key": "thread",
+          "label_ja": "呼び"
+        },
+        {
+          "key": "pitch_mm",
+          "label_ja": "ピッチ"
+        },
+        {
+          "key": "tap_drill_mm",
+          "label_ja": "タップ下穴"
+        },
+        {
+          "key": "minor_diameter_d1_mm",
+          "label_ja": "めねじ谷径 D1"
+        },
+        {
+          "key": "stress_area_mm2",
+          "label_ja": "有効断面積 As"
+        },
+        {
+          "key": "hex_wrench_s_mm",
+          "label_ja": "六角ボルト対辺 s"
+        }
+      ],
+      "rows": [
+        {
+          "thread": "M2",
+          "pitch_mm": 0.4,
+          "tap_drill_mm": 1.6,
+          "minor_diameter_d1_mm": 1.567,
+          "stress_area_mm2": 2.07,
+          "hex_wrench_s_mm": 4.0
+        },
+        {
+          "thread": "M2.5",
+          "pitch_mm": 0.45,
+          "tap_drill_mm": 2.05,
+          "minor_diameter_d1_mm": 2.013,
+          "stress_area_mm2": 3.39,
+          "hex_wrench_s_mm": 5.0
+        },
+        {
+          "thread": "M3",
+          "pitch_mm": 0.5,
+          "tap_drill_mm": 2.5,
+          "minor_diameter_d1_mm": 2.459,
+          "stress_area_mm2": 5.03,
+          "hex_wrench_s_mm": 5.5
+        },
+        {
+          "thread": "M4",
+          "pitch_mm": 0.7,
+          "tap_drill_mm": 3.3,
+          "minor_diameter_d1_mm": 3.242,
+          "stress_area_mm2": 8.78,
+          "hex_wrench_s_mm": 7.0
+        },
+        {
+          "thread": "M5",
+          "pitch_mm": 0.8,
+          "tap_drill_mm": 4.2,
+          "minor_diameter_d1_mm": 4.134,
+          "stress_area_mm2": 14.2,
+          "hex_wrench_s_mm": 8.0
+        },
+        {
+          "thread": "M6",
+          "pitch_mm": 1.0,
+          "tap_drill_mm": 5.0,
+          "minor_diameter_d1_mm": 4.917,
+          "stress_area_mm2": 20.1,
+          "hex_wrench_s_mm": 10.0
+        },
+        {
+          "thread": "M8",
+          "pitch_mm": 1.25,
+          "tap_drill_mm": 6.8,
+          "minor_diameter_d1_mm": 6.647,
+          "stress_area_mm2": 36.6,
+          "hex_wrench_s_mm": 13.0
+        },
+        {
+          "thread": "M10",
+          "pitch_mm": 1.5,
+          "tap_drill_mm": 8.5,
+          "minor_diameter_d1_mm": 8.376,
+          "stress_area_mm2": 58.0,
+          "hex_wrench_s_mm": 16.0
+        },
+        {
+          "thread": "M12",
+          "pitch_mm": 1.75,
+          "tap_drill_mm": 10.3,
+          "minor_diameter_d1_mm": 10.106,
+          "stress_area_mm2": 84.3,
+          "hex_wrench_s_mm": 18.0
+        },
+        {
+          "thread": "M16",
+          "pitch_mm": 2.0,
+          "tap_drill_mm": 14.0,
+          "minor_diameter_d1_mm": 13.835,
+          "stress_area_mm2": 157.0,
+          "hex_wrench_s_mm": 24.0
+        },
+        {
+          "thread": "M20",
+          "pitch_mm": 2.5,
+          "tap_drill_mm": 17.5,
+          "minor_diameter_d1_mm": 17.294,
+          "stress_area_mm2": 245.0,
+          "hex_wrench_s_mm": 30.0
+        }
+      ],
+      "notes_ja": [
+        "下穴の目安は「呼び径 − ピッチ」。M8 は 8 − 1.25 = 6.75 → 常用ドリル 6.8、M12 は 10.25 → 10.3（10.2 も使われる）。",
+        "対辺 s は現行 JIS の値。旧規格品では M10 が 17、M12 が 19 の場合があるため、工具選定では現物・仕様書で確認する。",
+        "被削材・タップ種類で最適な下穴は変わる。最終的にはタップメーカーの推奨値に従う。"
+      ]
+    },
+    {
+      "id": "bolt_clearance_hole",
+      "title_ja": "ボルト穴径（通し穴）と一般ざぐり径",
+      "category_ja": "ねじ・締結",
+      "premise_ja": "単位 mm。1級が最も小さく3級が最も大きい。一般ざぐり径 D′ は、鋳肌面などの粗い面にボルト頭・ナット・座金が安定して当たる平らな座面を仕上げるための径である。鋳肌面などの凹凸や傾きのある面をそのまま座面にすると片当たりになるため、穴の周囲を平らに加工して座面を作るときに使う。キャップボルトの頭を沈めるための座繰りとは目的が異なる。",
+      "columns": [
+        {
+          "key": "thread",
+          "label_ja": "呼び"
+        },
+        {
+          "key": "class1_mm",
+          "label_ja": "1級"
+        },
+        {
+          "key": "class2_mm",
+          "label_ja": "2級"
+        },
+        {
+          "key": "class3_mm",
+          "label_ja": "3級"
+        },
+        {
+          "key": "spotface_diameter_mm",
+          "label_ja": "一般ざぐり径 D′"
+        }
+      ],
+      "rows": [
+        {
+          "thread": "M2",
+          "class1_mm": 2.2,
+          "class2_mm": 2.4,
+          "class3_mm": 2.6,
+          "spotface_diameter_mm": 7
+        },
+        {
+          "thread": "M2.5",
+          "class1_mm": 2.7,
+          "class2_mm": 2.9,
+          "class3_mm": 3.1,
+          "spotface_diameter_mm": 8
+        },
+        {
+          "thread": "M3",
+          "class1_mm": 3.2,
+          "class2_mm": 3.4,
+          "class3_mm": 3.6,
+          "spotface_diameter_mm": 9
+        },
+        {
+          "thread": "M4",
+          "class1_mm": 4.3,
+          "class2_mm": 4.5,
+          "class3_mm": 4.8,
+          "spotface_diameter_mm": 11
+        },
+        {
+          "thread": "M5",
+          "class1_mm": 5.3,
+          "class2_mm": 5.5,
+          "class3_mm": 5.8,
+          "spotface_diameter_mm": 13
+        },
+        {
+          "thread": "M6",
+          "class1_mm": 6.4,
+          "class2_mm": 6.6,
+          "class3_mm": 7.0,
+          "spotface_diameter_mm": 15
+        },
+        {
+          "thread": "M8",
+          "class1_mm": 8.4,
+          "class2_mm": 9.0,
+          "class3_mm": 10.0,
+          "spotface_diameter_mm": 20
+        },
+        {
+          "thread": "M10",
+          "class1_mm": 10.5,
+          "class2_mm": 11.0,
+          "class3_mm": 12.0,
+          "spotface_diameter_mm": 24
+        },
+        {
+          "thread": "M12",
+          "class1_mm": 13.0,
+          "class2_mm": 13.5,
+          "class3_mm": 14.5,
+          "spotface_diameter_mm": 28
+        },
+        {
+          "thread": "M16",
+          "class1_mm": 17.0,
+          "class2_mm": 17.5,
+          "class3_mm": 18.5,
+          "spotface_diameter_mm": 35
+        },
+        {
+          "thread": "M20",
+          "class1_mm": 21.0,
+          "class2_mm": 22.0,
+          "class3_mm": 24.0,
+          "spotface_diameter_mm": 43
+        }
+      ],
+      "notes_ja": [
+        "迷ったら2級。位置決め精度が要る箇所は1級、組立調整・鋳物相手などずれが大きい箇所は3級。",
+        "一般ざぐりは、鋳肌面などの凹凸や傾きのある面をそのまま座面にすると片当たりになるため、穴の周囲を平らに加工して座面を作るときに使う。深さは頭を沈めるためではなく、座面が全面仕上がる範囲で浅くする。キャップボルトの頭を沈める場合は前表（socket_head_cap_screw_counterbore）の座繰り径を使う。こちらの D′（例: M6 で15）はボルト頭・ナット・座金側の座面用である。"
+      ]
+    },
+    {
+      "id": "flat_head_screw_countersink",
+      "title_ja": "皿ネジ（国内一般）：頭を0.5沈める皿座繰り径 D・最低板厚と JIS B 1017 とのずれ",
+      "category_ja": "ねじ・締結",
+      "premise_ja": "単位 mm。国内一般（附属書系）の皿小ねじを前提にした実用値（十字穴付きはM16まで、M20はすりわり付きの系列）。面一ちょうどを狙うと頭寸法や加工のばらつきで頭が出る側に倒れやすいため、皿座繰り径 D は、呼び寸法（頭部高さ k は最大側）の頭上面が表面からちょうど0.5 mm下がる径とした。90°円すいでは沈み量 = (D − 面一径) / 2、面一径 = d + 2k なので、沈み量0.5では D = (d + 2k) + 1.0。頭部径 dk はM12まで2d、M16は30、M20は36。面一径・沈み量・頭部高さ k・皿深さ t は補助キー（supplementary_fields）に示す。最低板厚の目安は、円すい面が通し穴に交わる深さ t の下にストレート部を0.5 mm以上残す条件（t + 0.5 を0.1単位で切り上げ）で、規格値ではない。これより薄いとストレート部が0.5 mm未満になり、板厚が t 以下では円すいが裏面へ突き抜けてナイフエッジになる。JIS B 1017 の皿穴径 Dc はISO系の頭（JIS B 1013）用で、国内一般のねじに当てると頭が沈む／出る。右端列にそのずれを示した。JIS B 1017はM10までで、M12以上にDcの規定はない（補助キーはnull）。",
+      "comparison_note_ja": "皿座繰り径 D（countersink_diameter_d_mm）は国内一般（附属書系、頭部径 dk はM12まで2d・M16は30・M20は36）の皿小ねじ用で、呼び寸法の頭上面が表面からちょうど0.5 mm沈む値であり、面一径ではない。面一径は flush_diameter_mm（= d + 2k）で、D = flush_diameter_mm + 1.0、沈み量は head_sink_mm = (D − flush_diameter_mm) / 2 = 0.5。dk は含めず、頭部高さ k（head_height_k_mm）と皿深さ t（countersink_depth_t_mm）は補助キーに示す。最低板厚の目安（min_plate_thickness_guide_mm）は t + 0.5 の切り上げで、ストレート部0.5 mm以上を残す幾何学的な目安であり規格値・強度保証ではない。JIS B 1017 の Dc はISO系頭用の値で、国内一般に使うと head_shift_if_b1017_mm だけ頭がずれる（正なら沈む、負なら面から出る）。使うねじの系統を確認せずに D を決めないこと。JIS B 1017はM10までで、M12以上のDc・ずれはnull。",
+      "supplementary_fields": [
+        {
+          "key": "head_height_k_mm",
+          "definition_ja": "頭部高さ k（国内一般・最大側）[mm]"
+        },
+        {
+          "key": "flush_diameter_mm",
+          "definition_ja": "面一径 = d + 2k [mm]（d: 呼び径）"
+        },
+        {
+          "key": "head_sink_mm",
+          "definition_ja": "沈み量 = (D − 面一径) / 2 [mm]"
+        },
+        {
+          "key": "countersink_depth_t_mm",
+          "definition_ja": "皿深さ t = (D − dh) / 2 [mm]"
+        },
+        {
+          "key": "jis_b1017_dc_min_mm",
+          "definition_ja": "JIS B 1017 皿穴径 Dc の最小値 [mm]"
+        },
+        {
+          "key": "jis_b1017_dc_max_mm",
+          "definition_ja": "JIS B 1017 皿穴径 Dc の最大値 [mm]"
+        },
+        {
+          "key": "jis_b1017_depth_t_approx_mm",
+          "definition_ja": "JIS B 1017 皿穴深さ t の概算値 = (Dc最大 − dh) / 2 [mm]"
+        },
+        {
+          "key": "head_shift_if_b1017_mm",
+          "definition_ja": "B1017のDc最小で切った場合の頭のずれ = (Dc最小 − 面一径) / 2 [mm]。正は沈む、負は面から出る"
+        }
+      ],
+      "derivation_ja": "面一径 = d + 2k、皿座繰り径 D = 面一径 + 1.0、皿深さ t = (D − dh) / 2、最低板厚の目安は t + 0.5 を0.1単位で切り上げた値。JIS B 1017とのずれ = (Dc最小 − 面一径) / 2。",
+      "columns": [
+        {
+          "key": "thread",
+          "label_ja": "呼び"
+        },
+        {
+          "key": "countersink_diameter_d_mm",
+          "label_ja": "皿座繰り径 D（0.5沈み）"
+        },
+        {
+          "key": "min_plate_thickness_guide_mm",
+          "label_ja": "最低板厚の目安"
+        },
+        {
+          "key": "through_hole_dh_mm",
+          "label_ja": "通し穴 dh（2級）"
+        },
+        {
+          "key": "head_shift_if_b1017_ja",
+          "label_ja": "JIS B 1017 Dcで切った場合"
+        }
+      ],
+      "rows": [
+        {
+          "thread": "M2",
+          "countersink_diameter_d_mm": 5.4,
+          "min_plate_thickness_guide_mm": 2.0,
+          "through_hole_dh_mm": 2.4,
+          "head_shift_if_b1017_ja": "= Dc 4.4 → ほぼ面一",
+          "head_height_k_mm": 1.2,
+          "flush_diameter_mm": 4.4,
+          "head_sink_mm": 0.5,
+          "countersink_depth_t_mm": 1.5,
+          "jis_b1017_dc_min_mm": 4.4,
+          "jis_b1017_dc_max_mm": 4.5,
+          "jis_b1017_depth_t_approx_mm": 1.05,
+          "head_shift_if_b1017_mm": 0.0
+        },
+        {
+          "thread": "M2.5",
+          "countersink_diameter_d_mm": 6.4,
+          "min_plate_thickness_guide_mm": 2.3,
+          "through_hole_dh_mm": 2.9,
+          "head_shift_if_b1017_ja": "≠ Dc 5.5 → 約0.05沈む",
+          "head_height_k_mm": 1.45,
+          "flush_diameter_mm": 5.4,
+          "head_sink_mm": 0.5,
+          "countersink_depth_t_mm": 1.75,
+          "jis_b1017_dc_min_mm": 5.5,
+          "jis_b1017_dc_max_mm": 5.6,
+          "jis_b1017_depth_t_approx_mm": 1.35,
+          "head_shift_if_b1017_mm": 0.05
+        },
+        {
+          "thread": "M3",
+          "countersink_diameter_d_mm": 7.5,
+          "min_plate_thickness_guide_mm": 2.6,
+          "through_hole_dh_mm": 3.4,
+          "head_shift_if_b1017_ja": "≠ Dc 6.3 → 約0.1出る",
+          "head_height_k_mm": 1.75,
+          "flush_diameter_mm": 6.5,
+          "head_sink_mm": 0.5,
+          "countersink_depth_t_mm": 2.05,
+          "jis_b1017_dc_min_mm": 6.3,
+          "jis_b1017_dc_max_mm": 6.5,
+          "jis_b1017_depth_t_approx_mm": 1.55,
+          "head_shift_if_b1017_mm": -0.1
+        },
+        {
+          "thread": "M4",
+          "countersink_diameter_d_mm": 9.6,
+          "min_plate_thickness_guide_mm": 3.1,
+          "through_hole_dh_mm": 4.5,
+          "head_shift_if_b1017_ja": "≠ Dc 9.4 → 約0.4沈む",
+          "head_height_k_mm": 2.3,
+          "flush_diameter_mm": 8.6,
+          "head_sink_mm": 0.5,
+          "countersink_depth_t_mm": 2.55,
+          "jis_b1017_dc_min_mm": 9.4,
+          "jis_b1017_dc_max_mm": 9.6,
+          "jis_b1017_depth_t_approx_mm": 2.55,
+          "head_shift_if_b1017_mm": 0.4
+        },
+        {
+          "thread": "M5",
+          "countersink_diameter_d_mm": 11.6,
+          "min_plate_thickness_guide_mm": 3.6,
+          "through_hole_dh_mm": 5.5,
+          "head_shift_if_b1017_ja": "≠ Dc 10.4 → 約0.1出る",
+          "head_height_k_mm": 2.8,
+          "flush_diameter_mm": 10.6,
+          "head_sink_mm": 0.5,
+          "countersink_depth_t_mm": 3.05,
+          "jis_b1017_dc_min_mm": 10.4,
+          "jis_b1017_dc_max_mm": 10.65,
+          "jis_b1017_depth_t_approx_mm": 2.58,
+          "head_shift_if_b1017_mm": -0.1
+        },
+        {
+          "thread": "M6",
+          "countersink_diameter_d_mm": 13.8,
+          "min_plate_thickness_guide_mm": 4.1,
+          "through_hole_dh_mm": 6.6,
+          "head_shift_if_b1017_ja": "≠ Dc 12.6 → 約0.1出る",
+          "head_height_k_mm": 3.4,
+          "flush_diameter_mm": 12.8,
+          "head_sink_mm": 0.5,
+          "countersink_depth_t_mm": 3.6,
+          "jis_b1017_dc_min_mm": 12.6,
+          "jis_b1017_dc_max_mm": 12.85,
+          "jis_b1017_depth_t_approx_mm": 3.13,
+          "head_shift_if_b1017_mm": -0.1
+        },
+        {
+          "thread": "M8",
+          "countersink_diameter_d_mm": 17.8,
+          "min_plate_thickness_guide_mm": 4.9,
+          "through_hole_dh_mm": 9.0,
+          "head_shift_if_b1017_ja": "≠ Dc 17.3 → 約0.25沈む",
+          "head_height_k_mm": 4.4,
+          "flush_diameter_mm": 16.8,
+          "head_sink_mm": 0.5,
+          "countersink_depth_t_mm": 4.4,
+          "jis_b1017_dc_min_mm": 17.3,
+          "jis_b1017_dc_max_mm": 17.55,
+          "jis_b1017_depth_t_approx_mm": 4.28,
+          "head_shift_if_b1017_mm": 0.25
+        },
+        {
+          "thread": "M10",
+          "countersink_diameter_d_mm": 22.4,
+          "min_plate_thickness_guide_mm": 6.2,
+          "through_hole_dh_mm": 11.0,
+          "head_shift_if_b1017_ja": "≠ Dc 20.0 → 約0.7出る",
+          "head_height_k_mm": 5.7,
+          "flush_diameter_mm": 21.4,
+          "head_sink_mm": 0.5,
+          "countersink_depth_t_mm": 5.7,
+          "jis_b1017_dc_min_mm": 20.0,
+          "jis_b1017_dc_max_mm": 20.3,
+          "jis_b1017_depth_t_approx_mm": 4.65,
+          "head_shift_if_b1017_mm": -0.7
+        },
+        {
+          "thread": "M12",
+          "countersink_diameter_d_mm": 26.4,
+          "min_plate_thickness_guide_mm": 7.0,
+          "through_hole_dh_mm": 13.5,
+          "head_shift_if_b1017_ja": "— B1017はM10まで",
+          "head_height_k_mm": 6.7,
+          "flush_diameter_mm": 25.4,
+          "head_sink_mm": 0.5,
+          "countersink_depth_t_mm": 6.45,
+          "jis_b1017_dc_min_mm": null,
+          "jis_b1017_dc_max_mm": null,
+          "jis_b1017_depth_t_approx_mm": null,
+          "head_shift_if_b1017_mm": null
+        },
+        {
+          "thread": "M16",
+          "countersink_diameter_d_mm": 32.4,
+          "min_plate_thickness_guide_mm": 8.0,
+          "through_hole_dh_mm": 17.5,
+          "head_shift_if_b1017_ja": "— B1017はM10まで",
+          "head_height_k_mm": 7.7,
+          "flush_diameter_mm": 31.4,
+          "head_sink_mm": 0.5,
+          "countersink_depth_t_mm": 7.45,
+          "jis_b1017_dc_min_mm": null,
+          "jis_b1017_dc_max_mm": null,
+          "jis_b1017_depth_t_approx_mm": null,
+          "head_shift_if_b1017_mm": null
+        },
+        {
+          "thread": "M20",
+          "countersink_diameter_d_mm": 38.6,
+          "min_plate_thickness_guide_mm": 8.8,
+          "through_hole_dh_mm": 22.0,
+          "head_shift_if_b1017_ja": "— B1017はM10まで",
+          "head_height_k_mm": 8.8,
+          "flush_diameter_mm": 37.6,
+          "head_sink_mm": 0.5,
+          "countersink_depth_t_mm": 8.3,
+          "jis_b1017_dc_min_mm": null,
+          "jis_b1017_dc_max_mm": null,
+          "jis_b1017_depth_t_approx_mm": null,
+          "head_shift_if_b1017_mm": null
+        }
+      ],
+      "notes_ja": [
+        "決め方: 面一ちょうどではなく、頭を呼び寸法で0.5沈める。90°円すいでは座繰り径を1.0大きくすると座りが0.5深くなるため、推奨 D は面一径（d + 2k）に1.0を足した値（例 M6: 面一径12.8 → D 13.8）。出るより沈む方に倒しておくと、頭寸法・加工深さのばらつきがあっても頭が表面から出にくい。面一が必須の箇所では D から1.0引いた面一径を起点に、現物のねじで試し切りして追い込む。",
+        "結論: JIS B 1017 の Dc はISO系の頭用で、国内一般とは合わない。M4・M8 はB1017で切ると頭が沈み（約0.4／約0.25）、M10 は約0.7出る。皿穴を切る前に、使うねじが国内一般かISO系かを決める。JIS B 1017はM10までで、M12以上にDcの規定はない。",
+        "dk ちょうどで切らない: 頭部径 dk・頭部高さ k・皿深さ t は、皿座繰りを決める側では引かない。dk は上面の実径で、円すい面を上面まで延ばした面一径は dk より大きい。dk ちょうどで切ると頭が出る（例 M6: dk 12 で切ると面一径12.8に対して0.4出る）。沈み量を (D − dk) / 2 で計算してはいけない。dk は上面の実径で面一径より小さいため、M6 では (13.8 − 12) / 2 = 0.9 になるが、これは沈み量ではない。実際の沈み量は (13.8 − 12.8) / 2 = 0.5。",
+        "最低板厚の読み方: 例 M6 は4.1以上。板厚3.8では円すいの下のストレート部が0.2しか残らず目安未満になる。薄板では沈み量を減らして面一寄りにするか、皿バーリング（成形）・小頭／低頭ねじ・板厚増を検討する。最低板厚は幾何学的な下限の目安で締結強度の保証ではないため、強度・面圧が要る箇所は目安ちょうどにせず余裕を取る。D/d は呼びで変わる（M2で2.7、M6で2.3、M20で1.93）。",
+        "沈み量のばらつき: 頭部高さは呼び（最大側）の値で実物は小さい側にばらつくため、実際の沈みは0.5より増える方向にずれることが多い。沈み量そのものを厳密に管理する箇所は、現物のねじで試し切りして D を追い込む。",
+        "六角穴付き皿ボルトは別物: この表は国内一般の皿小ねじ用で、六角穴付き皿ボルトには当てない（次表 socket_flat_head_countersink で系統ごとに決める）。",
+        "呼び長さは頭部を含む全長。頭が0.5沈む分、相手材へのねじ込み代は呼び長さ − 板厚 + 0.5 で見る。",
+        "皿穴とタップ穴の軸がずれると円すい面が片当たりして浮き・ゆるみの原因になる。位置公差はキャップボルトの通し穴より厳しめに見る。"
+      ]
+    },
+    {
+      "id": "socket_flat_head_countersink",
+      "title_ja": "六角穴付き皿ボルト：頭を0.5沈める皿座繰り径 D・最低板厚（JIS/ISO系・SSS系）",
+      "category_ja": "ねじ・締結",
+      "premise_ja": "単位 mm。六角穴付き皿ボルト（皿キャップ）の皿座繰りを、JIS B 1194／ISO 10642系とSSS系の2系統で並べた表。同じ呼びでも系統で頭寸法が違う（M6: JIS/ISOは頭部高さ k 最大3.72・頭部径 dk 理論最大13.44、SSSは k 3.3・dk 12）ため、買うボルトの系統を先に決めてから列を選ぶ。皿座繰り径 D は、頭上面が表面から0.5 mm沈む径（面一径 d + 2k に1.0を足した値）で、JIS/ISO側は0.1単位で切り上げたため沈み量は0.50〜0.54。最低板厚の目安は円すい面が通し穴に交わる深さ t の下にストレート部を0.5 mm以上残す条件（t + 0.5 を0.1単位で切り上げ）で、規格値ではない。JIS B 1194の呼びはM3〜M20で、M2・M2.5のJIS/ISO側はISO 10642の値。頭部高さ k・頭部径 dk・面一径・沈み量・皿深さ t は補助キー（supplementary_fields）に示す。",
+      "comparison_note_ja": "皿座繰り径 D は系統ごとに別物で、JIS/ISO側（countersink_diameter_jis_iso_mm）がSSS側（countersink_diameter_sss_mm）より0.3〜3.4大きい（差は countersink_diameter_difference_jis_minus_sss_mm）。D は面一径ではなく頭を0.5沈める値で、沈み量は jis_iso_head_sink_mm（0.50〜0.54）／sss_head_sink_mm（0.5）。JIS/ISO系は dk 理論最大がそのまま面一径（d + 2k）に一致し、SSS系は dk が面一径より小さいため、(D − dk) / 2 はどちらの系統でも沈み量ではない。最低板厚はストレート部0.5 mm以上を残す幾何学的な目安で、規格値・強度保証ではない。国内一般の皿ネジ表（flat_head_screw_countersink）の D を流用した場合の沈み量は head_sink_if_domestic_diameter_jis_iso_mm／head_sink_if_domestic_diameter_sss_mm（負は面から出る）。M2・M2.5は JIS B 1194 の範囲外で、JIS/ISO側の値は ISO 10642 による。",
+      "supplementary_fields": [
+        {
+          "key": "jis_iso_head_height_k_max_mm",
+          "definition_ja": "JIS/ISO系 頭部高さ k 最大 [mm]（M2・M2.5はISO 10642）"
+        },
+        {
+          "key": "jis_iso_head_diameter_dk_theoretical_max_mm",
+          "definition_ja": "JIS/ISO系 頭部径 dk 理論寸法最大 [mm]。面一径 d + 2k と一致する"
+        },
+        {
+          "key": "jis_iso_flush_diameter_mm",
+          "definition_ja": "JIS/ISO系 面一径 = d + 2k [mm]（d: 呼び径）"
+        },
+        {
+          "key": "jis_iso_head_sink_mm",
+          "definition_ja": "JIS/ISO系 沈み量 = (D − 面一径) / 2 [mm]。Dの0.1切り上げで0.50〜0.54"
+        },
+        {
+          "key": "jis_iso_countersink_depth_t_mm",
+          "definition_ja": "JIS/ISO系 皿深さ t = (D − dh) / 2 [mm]"
+        },
+        {
+          "key": "sss_head_height_k_mm",
+          "definition_ja": "SSS系 頭部高さ k [mm]"
+        },
+        {
+          "key": "sss_head_diameter_dk_mm",
+          "definition_ja": "SSS系 頭部径 dk [mm]。M12まで2d、M16は30、M20は36"
+        },
+        {
+          "key": "sss_flush_diameter_mm",
+          "definition_ja": "SSS系 面一径 = d + 2k [mm]（d: 呼び径）"
+        },
+        {
+          "key": "sss_head_sink_mm",
+          "definition_ja": "SSS系 沈み量 = (D − 面一径) / 2 [mm]"
+        },
+        {
+          "key": "sss_countersink_depth_t_mm",
+          "definition_ja": "SSS系 皿深さ t = (D − dh) / 2 [mm]"
+        },
+        {
+          "key": "countersink_diameter_difference_jis_minus_sss_mm",
+          "definition_ja": "皿座繰り径の系統差 = JIS/ISO側 D − SSS側 D [mm]"
+        },
+        {
+          "key": "domestic_flat_head_countersink_diameter_mm",
+          "definition_ja": "国内一般の皿ネジ表（flat_head_screw_countersink）の皿座繰り径 D [mm]。流用判定用"
+        },
+        {
+          "key": "head_sink_if_domestic_diameter_jis_iso_mm",
+          "definition_ja": "国内一般の D で切った場合のJIS/ISO系の沈み量 [mm]。負は面から出る"
+        },
+        {
+          "key": "head_sink_if_domestic_diameter_sss_mm",
+          "definition_ja": "国内一般の D で切った場合のSSS系の沈み量 [mm]。負は面から出る"
+        }
+      ],
+      "derivation_ja": "面一径 = d + 2k、皿座繰り径 D = 面一径 + 1.0（JIS/ISO側は0.1単位で切り上げ）、皿深さ t = (D − dh) / 2、最低板厚の目安は t + 0.5 を0.1単位で切り上げた値。例 M6 JIS/ISO: 面一径 = 6 + 2×3.72 = 13.44、D = 14.5、t = 3.95、最低板厚4.5以上。M6 SSS: 面一径 = 6 + 2×3.3 = 12.6、D = 13.6、t = 3.5、最低板厚4.0以上。",
+      "columns": [
+        {
+          "key": "thread",
+          "label_ja": "呼び"
+        },
+        {
+          "key": "countersink_diameter_jis_iso_mm",
+          "label_ja": "皿座繰り径 D JIS/ISO（0.5沈み）"
+        },
+        {
+          "key": "min_plate_thickness_jis_iso_guide_mm",
+          "label_ja": "最低板厚の目安 JIS/ISO"
+        },
+        {
+          "key": "countersink_diameter_sss_mm",
+          "label_ja": "皿座繰り径 D SSS（0.5沈み）"
+        },
+        {
+          "key": "min_plate_thickness_sss_guide_mm",
+          "label_ja": "最低板厚の目安 SSS"
+        },
+        {
+          "key": "through_hole_dh_mm",
+          "label_ja": "通し穴 dh（2級）"
+        },
+        {
+          "key": "hex_socket_s_mm",
+          "label_ja": "六角穴 s"
+        }
+      ],
+      "rows": [
+        {
+          "thread": "M2",
+          "countersink_diameter_jis_iso_mm": 5.7,
+          "min_plate_thickness_jis_iso_guide_mm": 2.2,
+          "countersink_diameter_sss_mm": 5.4,
+          "min_plate_thickness_sss_guide_mm": 2.0,
+          "through_hole_dh_mm": 2.4,
+          "hex_socket_s_mm": 1.3,
+          "jis_iso_head_height_k_max_mm": 1.35,
+          "jis_iso_head_diameter_dk_theoretical_max_mm": 4.7,
+          "jis_iso_flush_diameter_mm": 4.7,
+          "jis_iso_head_sink_mm": 0.5,
+          "jis_iso_countersink_depth_t_mm": 1.65,
+          "sss_head_height_k_mm": 1.2,
+          "sss_head_diameter_dk_mm": 4,
+          "sss_flush_diameter_mm": 4.4,
+          "sss_head_sink_mm": 0.5,
+          "sss_countersink_depth_t_mm": 1.5,
+          "countersink_diameter_difference_jis_minus_sss_mm": 0.3,
+          "domestic_flat_head_countersink_diameter_mm": 5.4,
+          "head_sink_if_domestic_diameter_jis_iso_mm": 0.35,
+          "head_sink_if_domestic_diameter_sss_mm": 0.5
+        },
+        {
+          "thread": "M2.5",
+          "countersink_diameter_jis_iso_mm": 6.9,
+          "min_plate_thickness_jis_iso_guide_mm": 2.5,
+          "countersink_diameter_sss_mm": 6.5,
+          "min_plate_thickness_sss_guide_mm": 2.3,
+          "through_hole_dh_mm": 2.9,
+          "hex_socket_s_mm": 1.5,
+          "jis_iso_head_height_k_max_mm": 1.69,
+          "jis_iso_head_diameter_dk_theoretical_max_mm": 5.88,
+          "jis_iso_flush_diameter_mm": 5.88,
+          "jis_iso_head_sink_mm": 0.51,
+          "jis_iso_countersink_depth_t_mm": 2.0,
+          "sss_head_height_k_mm": 1.5,
+          "sss_head_diameter_dk_mm": 5,
+          "sss_flush_diameter_mm": 5.5,
+          "sss_head_sink_mm": 0.5,
+          "sss_countersink_depth_t_mm": 1.8,
+          "countersink_diameter_difference_jis_minus_sss_mm": 0.4,
+          "domestic_flat_head_countersink_diameter_mm": 6.4,
+          "head_sink_if_domestic_diameter_jis_iso_mm": 0.26,
+          "head_sink_if_domestic_diameter_sss_mm": 0.45
+        },
+        {
+          "thread": "M3",
+          "countersink_diameter_jis_iso_mm": 7.8,
+          "min_plate_thickness_jis_iso_guide_mm": 2.7,
+          "countersink_diameter_sss_mm": 7.4,
+          "min_plate_thickness_sss_guide_mm": 2.5,
+          "through_hole_dh_mm": 3.4,
+          "hex_socket_s_mm": 2.0,
+          "jis_iso_head_height_k_max_mm": 1.86,
+          "jis_iso_head_diameter_dk_theoretical_max_mm": 6.72,
+          "jis_iso_flush_diameter_mm": 6.72,
+          "jis_iso_head_sink_mm": 0.54,
+          "jis_iso_countersink_depth_t_mm": 2.2,
+          "sss_head_height_k_mm": 1.7,
+          "sss_head_diameter_dk_mm": 6,
+          "sss_flush_diameter_mm": 6.4,
+          "sss_head_sink_mm": 0.5,
+          "sss_countersink_depth_t_mm": 2.0,
+          "countersink_diameter_difference_jis_minus_sss_mm": 0.4,
+          "domestic_flat_head_countersink_diameter_mm": 7.5,
+          "head_sink_if_domestic_diameter_jis_iso_mm": 0.39,
+          "head_sink_if_domestic_diameter_sss_mm": 0.55
+        },
+        {
+          "thread": "M4",
+          "countersink_diameter_jis_iso_mm": 10.0,
+          "min_plate_thickness_jis_iso_guide_mm": 3.3,
+          "countersink_diameter_sss_mm": 9.6,
+          "min_plate_thickness_sss_guide_mm": 3.1,
+          "through_hole_dh_mm": 4.5,
+          "hex_socket_s_mm": 2.5,
+          "jis_iso_head_height_k_max_mm": 2.48,
+          "jis_iso_head_diameter_dk_theoretical_max_mm": 8.96,
+          "jis_iso_flush_diameter_mm": 8.96,
+          "jis_iso_head_sink_mm": 0.52,
+          "jis_iso_countersink_depth_t_mm": 2.75,
+          "sss_head_height_k_mm": 2.3,
+          "sss_head_diameter_dk_mm": 8,
+          "sss_flush_diameter_mm": 8.6,
+          "sss_head_sink_mm": 0.5,
+          "sss_countersink_depth_t_mm": 2.55,
+          "countersink_diameter_difference_jis_minus_sss_mm": 0.4,
+          "domestic_flat_head_countersink_diameter_mm": 9.6,
+          "head_sink_if_domestic_diameter_jis_iso_mm": 0.32,
+          "head_sink_if_domestic_diameter_sss_mm": 0.5
+        },
+        {
+          "thread": "M5",
+          "countersink_diameter_jis_iso_mm": 12.2,
+          "min_plate_thickness_jis_iso_guide_mm": 3.9,
+          "countersink_diameter_sss_mm": 11.6,
+          "min_plate_thickness_sss_guide_mm": 3.6,
+          "through_hole_dh_mm": 5.5,
+          "hex_socket_s_mm": 3.0,
+          "jis_iso_head_height_k_max_mm": 3.1,
+          "jis_iso_head_diameter_dk_theoretical_max_mm": 11.2,
+          "jis_iso_flush_diameter_mm": 11.2,
+          "jis_iso_head_sink_mm": 0.5,
+          "jis_iso_countersink_depth_t_mm": 3.35,
+          "sss_head_height_k_mm": 2.8,
+          "sss_head_diameter_dk_mm": 10,
+          "sss_flush_diameter_mm": 10.6,
+          "sss_head_sink_mm": 0.5,
+          "sss_countersink_depth_t_mm": 3.05,
+          "countersink_diameter_difference_jis_minus_sss_mm": 0.6,
+          "domestic_flat_head_countersink_diameter_mm": 11.6,
+          "head_sink_if_domestic_diameter_jis_iso_mm": 0.2,
+          "head_sink_if_domestic_diameter_sss_mm": 0.5
+        },
+        {
+          "thread": "M6",
+          "countersink_diameter_jis_iso_mm": 14.5,
+          "min_plate_thickness_jis_iso_guide_mm": 4.5,
+          "countersink_diameter_sss_mm": 13.6,
+          "min_plate_thickness_sss_guide_mm": 4.0,
+          "through_hole_dh_mm": 6.6,
+          "hex_socket_s_mm": 4.0,
+          "jis_iso_head_height_k_max_mm": 3.72,
+          "jis_iso_head_diameter_dk_theoretical_max_mm": 13.44,
+          "jis_iso_flush_diameter_mm": 13.44,
+          "jis_iso_head_sink_mm": 0.53,
+          "jis_iso_countersink_depth_t_mm": 3.95,
+          "sss_head_height_k_mm": 3.3,
+          "sss_head_diameter_dk_mm": 12,
+          "sss_flush_diameter_mm": 12.6,
+          "sss_head_sink_mm": 0.5,
+          "sss_countersink_depth_t_mm": 3.5,
+          "countersink_diameter_difference_jis_minus_sss_mm": 0.9,
+          "domestic_flat_head_countersink_diameter_mm": 13.8,
+          "head_sink_if_domestic_diameter_jis_iso_mm": 0.18,
+          "head_sink_if_domestic_diameter_sss_mm": 0.6
+        },
+        {
+          "thread": "M8",
+          "countersink_diameter_jis_iso_mm": 19.0,
+          "min_plate_thickness_jis_iso_guide_mm": 5.5,
+          "countersink_diameter_sss_mm": 17.8,
+          "min_plate_thickness_sss_guide_mm": 4.9,
+          "through_hole_dh_mm": 9.0,
+          "hex_socket_s_mm": 5.0,
+          "jis_iso_head_height_k_max_mm": 4.96,
+          "jis_iso_head_diameter_dk_theoretical_max_mm": 17.92,
+          "jis_iso_flush_diameter_mm": 17.92,
+          "jis_iso_head_sink_mm": 0.54,
+          "jis_iso_countersink_depth_t_mm": 5.0,
+          "sss_head_height_k_mm": 4.4,
+          "sss_head_diameter_dk_mm": 16,
+          "sss_flush_diameter_mm": 16.8,
+          "sss_head_sink_mm": 0.5,
+          "sss_countersink_depth_t_mm": 4.4,
+          "countersink_diameter_difference_jis_minus_sss_mm": 1.2,
+          "domestic_flat_head_countersink_diameter_mm": 17.8,
+          "head_sink_if_domestic_diameter_jis_iso_mm": -0.06,
+          "head_sink_if_domestic_diameter_sss_mm": 0.5
+        },
+        {
+          "thread": "M10",
+          "countersink_diameter_jis_iso_mm": 23.4,
+          "min_plate_thickness_jis_iso_guide_mm": 6.7,
+          "countersink_diameter_sss_mm": 22.0,
+          "min_plate_thickness_sss_guide_mm": 6.0,
+          "through_hole_dh_mm": 11.0,
+          "hex_socket_s_mm": 6.0,
+          "jis_iso_head_height_k_max_mm": 6.2,
+          "jis_iso_head_diameter_dk_theoretical_max_mm": 22.4,
+          "jis_iso_flush_diameter_mm": 22.4,
+          "jis_iso_head_sink_mm": 0.5,
+          "jis_iso_countersink_depth_t_mm": 6.2,
+          "sss_head_height_k_mm": 5.5,
+          "sss_head_diameter_dk_mm": 20,
+          "sss_flush_diameter_mm": 21.0,
+          "sss_head_sink_mm": 0.5,
+          "sss_countersink_depth_t_mm": 5.5,
+          "countersink_diameter_difference_jis_minus_sss_mm": 1.4,
+          "domestic_flat_head_countersink_diameter_mm": 22.4,
+          "head_sink_if_domestic_diameter_jis_iso_mm": 0.0,
+          "head_sink_if_domestic_diameter_sss_mm": 0.7
+        },
+        {
+          "thread": "M12",
+          "countersink_diameter_jis_iso_mm": 27.9,
+          "min_plate_thickness_jis_iso_guide_mm": 7.7,
+          "countersink_diameter_sss_mm": 26.0,
+          "min_plate_thickness_sss_guide_mm": 6.8,
+          "through_hole_dh_mm": 13.5,
+          "hex_socket_s_mm": 8.0,
+          "jis_iso_head_height_k_max_mm": 7.44,
+          "jis_iso_head_diameter_dk_theoretical_max_mm": 26.88,
+          "jis_iso_flush_diameter_mm": 26.88,
+          "jis_iso_head_sink_mm": 0.51,
+          "jis_iso_countersink_depth_t_mm": 7.2,
+          "sss_head_height_k_mm": 6.5,
+          "sss_head_diameter_dk_mm": 24,
+          "sss_flush_diameter_mm": 25.0,
+          "sss_head_sink_mm": 0.5,
+          "sss_countersink_depth_t_mm": 6.25,
+          "countersink_diameter_difference_jis_minus_sss_mm": 1.9,
+          "domestic_flat_head_countersink_diameter_mm": 26.4,
+          "head_sink_if_domestic_diameter_jis_iso_mm": -0.24,
+          "head_sink_if_domestic_diameter_sss_mm": 0.7
+        },
+        {
+          "thread": "M16",
+          "countersink_diameter_jis_iso_mm": 34.6,
+          "min_plate_thickness_jis_iso_guide_mm": 9.1,
+          "countersink_diameter_sss_mm": 32.0,
+          "min_plate_thickness_sss_guide_mm": 7.8,
+          "through_hole_dh_mm": 17.5,
+          "hex_socket_s_mm": 10.0,
+          "jis_iso_head_height_k_max_mm": 8.8,
+          "jis_iso_head_diameter_dk_theoretical_max_mm": 33.6,
+          "jis_iso_flush_diameter_mm": 33.6,
+          "jis_iso_head_sink_mm": 0.5,
+          "jis_iso_countersink_depth_t_mm": 8.55,
+          "sss_head_height_k_mm": 7.5,
+          "sss_head_diameter_dk_mm": 30,
+          "sss_flush_diameter_mm": 31.0,
+          "sss_head_sink_mm": 0.5,
+          "sss_countersink_depth_t_mm": 7.25,
+          "countersink_diameter_difference_jis_minus_sss_mm": 2.6,
+          "domestic_flat_head_countersink_diameter_mm": 32.4,
+          "head_sink_if_domestic_diameter_jis_iso_mm": -0.6,
+          "head_sink_if_domestic_diameter_sss_mm": 0.7
+        },
+        {
+          "thread": "M20",
+          "countersink_diameter_jis_iso_mm": 41.4,
+          "min_plate_thickness_jis_iso_guide_mm": 10.2,
+          "countersink_diameter_sss_mm": 38.0,
+          "min_plate_thickness_sss_guide_mm": 8.5,
+          "through_hole_dh_mm": 22.0,
+          "hex_socket_s_mm": 12.0,
+          "jis_iso_head_height_k_max_mm": 10.16,
+          "jis_iso_head_diameter_dk_theoretical_max_mm": 40.32,
+          "jis_iso_flush_diameter_mm": 40.32,
+          "jis_iso_head_sink_mm": 0.54,
+          "jis_iso_countersink_depth_t_mm": 9.7,
+          "sss_head_height_k_mm": 8.5,
+          "sss_head_diameter_dk_mm": 36,
+          "sss_flush_diameter_mm": 37.0,
+          "sss_head_sink_mm": 0.5,
+          "sss_countersink_depth_t_mm": 8.0,
+          "countersink_diameter_difference_jis_minus_sss_mm": 3.4,
+          "domestic_flat_head_countersink_diameter_mm": 38.6,
+          "head_sink_if_domestic_diameter_jis_iso_mm": -0.86,
+          "head_sink_if_domestic_diameter_sss_mm": 0.8
+        }
+      ],
+      "notes_ja": [
+        "系統を先に決める: JIS/ISO系とSSS系は同じ「皿キャップ」でも頭が違う。皿座繰り径 D の差はM6で0.9、M20で3.4ある。SSS用の穴（M20: D 38.0）にJIS/ISO系を入れると頭が約1.16出て、逆にJIS/ISO用の穴（D 41.4）にSSS系を入れると約2.2沈む。小さい呼びでは0.5の沈み代が差を吸収して出ない場合もあるが、沈み量は系統で変わる。発注・図面では規格名（JIS B 1194／ISO 10642／SSS）まで書く。",
+        "国内一般の皿ネジ表は流用しない: 前表（flat_head_screw_countersink）の D で切ると、JIS/ISO系はM8で約0.06出てM20では約0.86出る（M10はほぼ面一）。SSS系は0.45〜0.8沈むので出はしないが、沈み量は0.5にそろわない。十字穴・すりわり用の皿穴と六角穴付き用は別に決める。",
+        "dk ちょうどで切らない: JIS/ISO系の dk 理論最大は面一径そのものなので、dk で切ると頭は面一になり、ばらつきで出る側に倒れる。SSS系の dk は面一径より小さい（M6: dk 12、面一径12.6）ため、dk で切ると約0.3出る。沈み量は (D − 面一径) / 2 で見て、(D − dk) / 2 では見ない。",
+        "最低板厚は幾何学的な下限の目安で、締結強度の保証ではない。薄板では沈み量を減らして面一寄りにするか、板厚増・小頭品を検討する。呼び長さは頭部を含む全長で、相手材へのねじ込み代は呼び長さ − 板厚 + 沈み量で見る。六角穴 s は円筒頭の六角穴付きボルトより小さい（M6: 4 と 5）ため、工具を共用できるとは限らない。皿穴とタップ穴の軸がずれると円すい面が片当たりして浮き・ゆるみの原因になる。"
+      ]
+    },
+    {
+      "id": "flat_washer",
+      "title_ja": "平座金（流通品）：みがき丸・小形丸の旧JIS／新JIS（ISO）比較（外径×厚さ）",
+      "category_ja": "ねじ・締結",
+      "premise_ja": "単位 mm。値は「外径×厚さ」の基準寸法で、内径は省略した（判別・座面・座繰りで効くのは外径と厚さ）。種類ごとに旧JISと新JIS（ISO）を隣同士に並べた。外径・厚さの数値は補助キー（supplementary_fields）にも示す。旧JIS系は JIS B 1256:1963系、新JIS（ISO）系は同1978系で、流通ではISO系を「新JIS」と呼ぶ。現行規格（2008年版）とは寸法が違うため、混同しないこと。M2.5は旧JIS系列になく—（補助キーはnull）。",
+      "comparison_note_ja": "旧JISと新JIS（ISO）は種類ごとに隣同士に並べてある。外径・厚さが新旧で違う場合は同一視せず、注意を促すこと。M2.5の旧JISは—で比較対象がない。",
+      "supplementary_fields": [
+        {
+          "key": "migaki_round_old_jis_outer_diameter_mm",
+          "definition_ja": "みがき丸 旧JIS 外径 [mm]"
+        },
+        {
+          "key": "migaki_round_old_jis_thickness_mm",
+          "definition_ja": "みがき丸 旧JIS 厚さ [mm]"
+        },
+        {
+          "key": "migaki_round_new_jis_iso_outer_diameter_mm",
+          "definition_ja": "みがき丸 新JIS（ISO）外径 [mm]"
+        },
+        {
+          "key": "migaki_round_new_jis_iso_thickness_mm",
+          "definition_ja": "みがき丸 新JIS（ISO）厚さ [mm]"
+        },
+        {
+          "key": "small_round_old_jis_outer_diameter_mm",
+          "definition_ja": "小形丸 旧JIS 外径 [mm]"
+        },
+        {
+          "key": "small_round_old_jis_thickness_mm",
+          "definition_ja": "小形丸 旧JIS 厚さ [mm]"
+        },
+        {
+          "key": "small_round_new_jis_iso_outer_diameter_mm",
+          "definition_ja": "小形丸 新JIS（ISO）外径 [mm]"
+        },
+        {
+          "key": "small_round_new_jis_iso_thickness_mm",
+          "definition_ja": "小形丸 新JIS（ISO）厚さ [mm]"
+        }
+      ],
+      "columns": [
+        {
+          "key": "thread",
+          "label_ja": "呼び"
+        },
+        {
+          "key": "migaki_round_old_jis_od_x_t_mm",
+          "label_ja": "みがき丸 旧JIS（外径×厚さ）"
+        },
+        {
+          "key": "migaki_round_new_jis_iso_od_x_t_mm",
+          "label_ja": "みがき丸 新JIS（ISO）（外径×厚さ）"
+        },
+        {
+          "key": "small_round_old_jis_od_x_t_mm",
+          "label_ja": "小形丸 旧JIS（外径×厚さ）"
+        },
+        {
+          "key": "small_round_new_jis_iso_od_x_t_mm",
+          "label_ja": "小形丸 新JIS（ISO）（外径×厚さ）"
+        }
+      ],
+      "rows": [
+        {
+          "thread": "M2",
+          "migaki_round_old_jis_od_x_t_mm": "6.0×0.4",
+          "migaki_round_new_jis_iso_od_x_t_mm": "5.0×0.3",
+          "small_round_old_jis_od_x_t_mm": "4.3×0.4",
+          "small_round_new_jis_iso_od_x_t_mm": "4.3×0.3",
+          "migaki_round_old_jis_outer_diameter_mm": 6.0,
+          "migaki_round_old_jis_thickness_mm": 0.4,
+          "migaki_round_new_jis_iso_outer_diameter_mm": 5.0,
+          "migaki_round_new_jis_iso_thickness_mm": 0.3,
+          "small_round_old_jis_outer_diameter_mm": 4.3,
+          "small_round_old_jis_thickness_mm": 0.4,
+          "small_round_new_jis_iso_outer_diameter_mm": 4.3,
+          "small_round_new_jis_iso_thickness_mm": 0.3
+        },
+        {
+          "thread": "M2.5",
+          "migaki_round_old_jis_od_x_t_mm": "—",
+          "migaki_round_new_jis_iso_od_x_t_mm": "6.5×0.5",
+          "small_round_old_jis_od_x_t_mm": "—",
+          "small_round_new_jis_iso_od_x_t_mm": "5.0×0.5",
+          "migaki_round_old_jis_outer_diameter_mm": null,
+          "migaki_round_old_jis_thickness_mm": null,
+          "migaki_round_new_jis_iso_outer_diameter_mm": 6.5,
+          "migaki_round_new_jis_iso_thickness_mm": 0.5,
+          "small_round_old_jis_outer_diameter_mm": null,
+          "small_round_old_jis_thickness_mm": null,
+          "small_round_new_jis_iso_outer_diameter_mm": 5.0,
+          "small_round_new_jis_iso_thickness_mm": 0.5
+        },
+        {
+          "thread": "M3",
+          "migaki_round_old_jis_od_x_t_mm": "8.0×0.5",
+          "migaki_round_new_jis_iso_od_x_t_mm": "7.0×0.5",
+          "small_round_old_jis_od_x_t_mm": "6.0×0.5",
+          "small_round_new_jis_iso_od_x_t_mm": "6.0×0.5",
+          "migaki_round_old_jis_outer_diameter_mm": 8.0,
+          "migaki_round_old_jis_thickness_mm": 0.5,
+          "migaki_round_new_jis_iso_outer_diameter_mm": 7.0,
+          "migaki_round_new_jis_iso_thickness_mm": 0.5,
+          "small_round_old_jis_outer_diameter_mm": 6.0,
+          "small_round_old_jis_thickness_mm": 0.5,
+          "small_round_new_jis_iso_outer_diameter_mm": 6.0,
+          "small_round_new_jis_iso_thickness_mm": 0.5
+        },
+        {
+          "thread": "M4",
+          "migaki_round_old_jis_od_x_t_mm": "10.0×0.8",
+          "migaki_round_new_jis_iso_od_x_t_mm": "9.0×0.8",
+          "small_round_old_jis_od_x_t_mm": "8.0×0.5",
+          "small_round_new_jis_iso_od_x_t_mm": "8.0×0.8",
+          "migaki_round_old_jis_outer_diameter_mm": 10.0,
+          "migaki_round_old_jis_thickness_mm": 0.8,
+          "migaki_round_new_jis_iso_outer_diameter_mm": 9.0,
+          "migaki_round_new_jis_iso_thickness_mm": 0.8,
+          "small_round_old_jis_outer_diameter_mm": 8.0,
+          "small_round_old_jis_thickness_mm": 0.5,
+          "small_round_new_jis_iso_outer_diameter_mm": 8.0,
+          "small_round_new_jis_iso_thickness_mm": 0.8
+        },
+        {
+          "thread": "M5",
+          "migaki_round_old_jis_od_x_t_mm": "12.0×0.8",
+          "migaki_round_new_jis_iso_od_x_t_mm": "10.0×1.0",
+          "small_round_old_jis_od_x_t_mm": "10.0×0.8",
+          "small_round_new_jis_iso_od_x_t_mm": "10.0×1.0",
+          "migaki_round_old_jis_outer_diameter_mm": 12.0,
+          "migaki_round_old_jis_thickness_mm": 0.8,
+          "migaki_round_new_jis_iso_outer_diameter_mm": 10.0,
+          "migaki_round_new_jis_iso_thickness_mm": 1.0,
+          "small_round_old_jis_outer_diameter_mm": 10.0,
+          "small_round_old_jis_thickness_mm": 0.8,
+          "small_round_new_jis_iso_outer_diameter_mm": 10.0,
+          "small_round_new_jis_iso_thickness_mm": 1.0
+        },
+        {
+          "thread": "M6",
+          "migaki_round_old_jis_od_x_t_mm": "13.0×1.0",
+          "migaki_round_new_jis_iso_od_x_t_mm": "12.5×1.6",
+          "small_round_old_jis_od_x_t_mm": "11.5×0.8",
+          "small_round_new_jis_iso_od_x_t_mm": "11.5×1.6",
+          "migaki_round_old_jis_outer_diameter_mm": 13.0,
+          "migaki_round_old_jis_thickness_mm": 1.0,
+          "migaki_round_new_jis_iso_outer_diameter_mm": 12.5,
+          "migaki_round_new_jis_iso_thickness_mm": 1.6,
+          "small_round_old_jis_outer_diameter_mm": 11.5,
+          "small_round_old_jis_thickness_mm": 0.8,
+          "small_round_new_jis_iso_outer_diameter_mm": 11.5,
+          "small_round_new_jis_iso_thickness_mm": 1.6
+        },
+        {
+          "thread": "M8",
+          "migaki_round_old_jis_od_x_t_mm": "18.0×1.6",
+          "migaki_round_new_jis_iso_od_x_t_mm": "17.0×1.6",
+          "small_round_old_jis_od_x_t_mm": "16.0×1.2",
+          "small_round_new_jis_iso_od_x_t_mm": "15.5×1.6",
+          "migaki_round_old_jis_outer_diameter_mm": 18.0,
+          "migaki_round_old_jis_thickness_mm": 1.6,
+          "migaki_round_new_jis_iso_outer_diameter_mm": 17.0,
+          "migaki_round_new_jis_iso_thickness_mm": 1.6,
+          "small_round_old_jis_outer_diameter_mm": 16.0,
+          "small_round_old_jis_thickness_mm": 1.2,
+          "small_round_new_jis_iso_outer_diameter_mm": 15.5,
+          "small_round_new_jis_iso_thickness_mm": 1.6
+        },
+        {
+          "thread": "M10",
+          "migaki_round_old_jis_od_x_t_mm": "22.0×1.6",
+          "migaki_round_new_jis_iso_od_x_t_mm": "21.0×2.0",
+          "small_round_old_jis_od_x_t_mm": "18.0×1.6",
+          "small_round_new_jis_iso_od_x_t_mm": "18.0×2.0",
+          "migaki_round_old_jis_outer_diameter_mm": 22.0,
+          "migaki_round_old_jis_thickness_mm": 1.6,
+          "migaki_round_new_jis_iso_outer_diameter_mm": 21.0,
+          "migaki_round_new_jis_iso_thickness_mm": 2.0,
+          "small_round_old_jis_outer_diameter_mm": 18.0,
+          "small_round_old_jis_thickness_mm": 1.6,
+          "small_round_new_jis_iso_outer_diameter_mm": 18.0,
+          "small_round_new_jis_iso_thickness_mm": 2.0
+        },
+        {
+          "thread": "M12",
+          "migaki_round_old_jis_od_x_t_mm": "26.0×2.3",
+          "migaki_round_new_jis_iso_od_x_t_mm": "24.0×2.5",
+          "small_round_old_jis_od_x_t_mm": "22.0×2.3",
+          "small_round_new_jis_iso_od_x_t_mm": "21.0×2.5",
+          "migaki_round_old_jis_outer_diameter_mm": 26.0,
+          "migaki_round_old_jis_thickness_mm": 2.3,
+          "migaki_round_new_jis_iso_outer_diameter_mm": 24.0,
+          "migaki_round_new_jis_iso_thickness_mm": 2.5,
+          "small_round_old_jis_outer_diameter_mm": 22.0,
+          "small_round_old_jis_thickness_mm": 2.3,
+          "small_round_new_jis_iso_outer_diameter_mm": 21.0,
+          "small_round_new_jis_iso_thickness_mm": 2.5
+        },
+        {
+          "thread": "M16",
+          "migaki_round_old_jis_od_x_t_mm": "32.0×2.6",
+          "migaki_round_new_jis_iso_od_x_t_mm": "30.0×3.0",
+          "small_round_old_jis_od_x_t_mm": "30.0×2.6",
+          "small_round_new_jis_iso_od_x_t_mm": "28.0×3.0",
+          "migaki_round_old_jis_outer_diameter_mm": 32.0,
+          "migaki_round_old_jis_thickness_mm": 2.6,
+          "migaki_round_new_jis_iso_outer_diameter_mm": 30.0,
+          "migaki_round_new_jis_iso_thickness_mm": 3.0,
+          "small_round_old_jis_outer_diameter_mm": 30.0,
+          "small_round_old_jis_thickness_mm": 2.6,
+          "small_round_new_jis_iso_outer_diameter_mm": 28.0,
+          "small_round_new_jis_iso_thickness_mm": 3.0
+        },
+        {
+          "thread": "M20",
+          "migaki_round_old_jis_od_x_t_mm": "40.0×3.2",
+          "migaki_round_new_jis_iso_od_x_t_mm": "37.0×3.0",
+          "small_round_old_jis_od_x_t_mm": "36.0×2.6",
+          "small_round_new_jis_iso_od_x_t_mm": "34.0×3.0",
+          "migaki_round_old_jis_outer_diameter_mm": 40.0,
+          "migaki_round_old_jis_thickness_mm": 3.2,
+          "migaki_round_new_jis_iso_outer_diameter_mm": 37.0,
+          "migaki_round_new_jis_iso_thickness_mm": 3.0,
+          "small_round_old_jis_outer_diameter_mm": 36.0,
+          "small_round_old_jis_thickness_mm": 2.6,
+          "small_round_new_jis_iso_outer_diameter_mm": 34.0,
+          "small_round_new_jis_iso_thickness_mm": 3.0
+        }
+      ],
+      "notes_ja": [
+        "結論: 新旧で同寸法なのは M3小形丸（6×0.5）だけ。みがき丸は全呼び、小形丸はM3以外で外径か厚さが違う。系を指定しない発注・指示は、ほぼ確実に別寸法が来る前提で扱う。M2.5は旧JISにない（旧系列はM2.3・M2.6）ため—。",
+        "呼称: みがき丸が大きい方、小形丸が小さい方。「大形」は現行2008年版の系列名で、みがき丸とは別寸法（例 M6: みがき丸は旧JIS 13・ISO 12.5 に対し、大形は18）。「大型丸」と聞いたら、みがき丸のことか大形のことか、寸法で確認する。",
+        "判別例 M6: 13×1.0＝旧JISみがき丸、12.5×1.6＝ISOみがき丸、11.5×0.8＝旧JIS小形丸、11.5×1.6＝ISO小形丸。外径が同じでも厚さで分かれることがある。",
+        "判別例 M10: 22×1.6＝旧JISみがき丸、21×2.0＝ISOみがき丸、18×1.6＝旧JIS小形丸、18×2.0＝ISO小形丸。",
+        "判別できない例: M3小形丸は旧JIS・新JIS（ISO）とも6×0.5で、この表で唯一の同寸法。寸法が一致する呼びでは、現物の寸法だけでは系を特定できない。",
+        "実測値は表からずれる: 外径は基準寸法に対してマイナス側、厚さはプラスマイナスの公差があり、めっきやバリでも変わる。表の値ちょうどでなくても最も近い候補で判断し、確定が必要なら購入仕様・メーカー品番で確認する。",
+        "指示の書き方: 「平座金 M6」だけでは混ざる。系（旧JIS／新JIS（ISO）／2008）・種類（みがき丸／小形丸／並形など）・外径×厚さまで書く。"
+      ]
+    },
+    {
+      "id": "spring_washer",
+      "title_ja": "ばね座金（2号・一般用）：外径・厚さ t",
+      "category_ja": "ねじ・締結",
+      "premise_ja": "単位 mm。JIS B 1251 2号の基準寸法。内径は呼びで決まるため省略した。自由高さは約2tで、締付け後はほぼ厚さ t までつぶれる。",
+      "columns": [
+        {
+          "key": "thread",
+          "label_ja": "呼び"
+        },
+        {
+          "key": "outer_diameter_mm",
+          "label_ja": "外径"
+        },
+        {
+          "key": "thickness_t_mm",
+          "label_ja": "厚さ t"
+        }
+      ],
+      "rows": [
+        {
+          "thread": "M2",
+          "outer_diameter_mm": 4.4,
+          "thickness_t_mm": 0.5
+        },
+        {
+          "thread": "M2.5",
+          "outer_diameter_mm": 5.2,
+          "thickness_t_mm": 0.6
+        },
+        {
+          "thread": "M3",
+          "outer_diameter_mm": 5.9,
+          "thickness_t_mm": 0.7
+        },
+        {
+          "thread": "M4",
+          "outer_diameter_mm": 7.6,
+          "thickness_t_mm": 1.0
+        },
+        {
+          "thread": "M5",
+          "outer_diameter_mm": 9.2,
+          "thickness_t_mm": 1.3
+        },
+        {
+          "thread": "M6",
+          "outer_diameter_mm": 12.2,
+          "thickness_t_mm": 1.5
+        },
+        {
+          "thread": "M8",
+          "outer_diameter_mm": 15.4,
+          "thickness_t_mm": 2.0
+        },
+        {
+          "thread": "M10",
+          "outer_diameter_mm": 18.4,
+          "thickness_t_mm": 2.5
+        },
+        {
+          "thread": "M12",
+          "outer_diameter_mm": 21.5,
+          "thickness_t_mm": 3.0
+        },
+        {
+          "thread": "M16",
+          "outer_diameter_mm": 28.0,
+          "thickness_t_mm": 4.0
+        },
+        {
+          "thread": "M20",
+          "outer_diameter_mm": 33.8,
+          "thickness_t_mm": 5.1
+        }
+      ],
+      "notes_ja": [
+        "自由高さ: 約2t（例 M6 は t=1.5 なので約3）。設計の積み上げ（座繰り深さ・ボルト長さ・ナット高さとの合計）は締付け後の t で計算し、自由高さが要るのは締付け前の高さ確認とへたり判定のときだけ。",
+        "入れる順序: ボルト頭（またはナット）→ ばね座金 → 平座金 → 部材。平座金なしだと座面を傷つけやすい。",
+        "ゆるみ止め効果は限定的。適正な軸力で締めた接合では、ばね座金を足してもゆるみ防止になるとは限らない。振動が問題になる箇所は、軸力管理に加えてゆるみ止めナット・ねじロック剤・機械的な回り止めを検討する。",
+        "アルミ・樹脂・塗装面など軟らかい座面では、食い込みとなじみで軸力が落ちやすい。平座金を併用するか、ばね座金自体を使わない判断も必要。",
+        "再使用: つぶれ・割れがあるもの、自由高さが約2t より明らかに低くなったものは交換する。"
+      ]
+    },
+    {
+      "id": "hex_nut",
+      "title_ja": "六角ナット：本体（ISO系）／附属書（旧来系）の二面幅・対角・高さ",
+      "category_ja": "ねじ・締結",
+      "premise_ja": "単位 mm。JIS B 1181 本体（ISO系、スタイル1）と附属書（旧来系、1種・2種・3種）を系統ごとに分けて並べた表で、本体の列と附属書の列を混ぜて読まないこと（例: M10は本体が二面幅16・高さ8.4、附属書が二面幅17・1種/2種高さ8.0）。本体の二面幅 s は基準寸法（最大）、対角 e は最小値、スタイル1の高さは最大値。附属書の二面幅 s と1種・2種／3種の高さは基準寸法、対角 e は約値。M10・M12だけ二面幅が系統で違い（本体16／18、附属書17／19）、それ以外の呼びは二面幅が同じ。",
+      "comparison_note_ja": "本体（body_*）と附属書（annex_*）は別系統で、同じ呼びでも組み合わせを混ぜないこと。二面幅 s が違うのはM10（本体16.0／附属書17.0）とM12（本体18.0／附属書19.0）だけで、スパナ・ソケットは系統側の s で選ぶ。対角 e は本体が最小値（body_width_across_corners_e_min_mm）、附属書が約値（annex_width_across_corners_e_approx_mm）で定義が違うため、系統間の大小比較には使わない。高さも本体スタイル1（最大値）と附属書1種・2種／3種（基準寸法）で系統ごとに読む。",
+      "columns": [
+        {
+          "key": "thread",
+          "label_ja": "呼び"
+        },
+        {
+          "key": "body_width_across_flats_s_mm",
+          "label_ja": "本体 二面幅 s"
+        },
+        {
+          "key": "body_width_across_corners_e_min_mm",
+          "label_ja": "本体 対角 e（最小）"
+        },
+        {
+          "key": "body_height_style1_max_mm",
+          "label_ja": "本体 高さ スタイル1（最大）"
+        },
+        {
+          "key": "annex_width_across_flats_s_mm",
+          "label_ja": "附属書 二面幅 s"
+        },
+        {
+          "key": "annex_width_across_corners_e_approx_mm",
+          "label_ja": "附属書 対角 e（約）"
+        },
+        {
+          "key": "annex_height_type1_2_mm",
+          "label_ja": "附属書 高さ 1種・2種"
+        },
+        {
+          "key": "annex_height_type3_mm",
+          "label_ja": "附属書 高さ 3種（薄型）"
+        }
+      ],
+      "rows": [
+        {
+          "thread": "M2",
+          "body_width_across_flats_s_mm": 4.0,
+          "body_width_across_corners_e_min_mm": 4.32,
+          "body_height_style1_max_mm": 1.6,
+          "annex_width_across_flats_s_mm": 4.0,
+          "annex_width_across_corners_e_approx_mm": 4.6,
+          "annex_height_type1_2_mm": 1.6,
+          "annex_height_type3_mm": 1.2
+        },
+        {
+          "thread": "M2.5",
+          "body_width_across_flats_s_mm": 5.0,
+          "body_width_across_corners_e_min_mm": 5.45,
+          "body_height_style1_max_mm": 2.0,
+          "annex_width_across_flats_s_mm": 5.0,
+          "annex_width_across_corners_e_approx_mm": 5.8,
+          "annex_height_type1_2_mm": 2.0,
+          "annex_height_type3_mm": 1.6
+        },
+        {
+          "thread": "M3",
+          "body_width_across_flats_s_mm": 5.5,
+          "body_width_across_corners_e_min_mm": 6.01,
+          "body_height_style1_max_mm": 2.4,
+          "annex_width_across_flats_s_mm": 5.5,
+          "annex_width_across_corners_e_approx_mm": 6.4,
+          "annex_height_type1_2_mm": 2.4,
+          "annex_height_type3_mm": 1.8
+        },
+        {
+          "thread": "M4",
+          "body_width_across_flats_s_mm": 7.0,
+          "body_width_across_corners_e_min_mm": 7.66,
+          "body_height_style1_max_mm": 3.2,
+          "annex_width_across_flats_s_mm": 7.0,
+          "annex_width_across_corners_e_approx_mm": 8.1,
+          "annex_height_type1_2_mm": 3.2,
+          "annex_height_type3_mm": 2.4
+        },
+        {
+          "thread": "M5",
+          "body_width_across_flats_s_mm": 8.0,
+          "body_width_across_corners_e_min_mm": 8.79,
+          "body_height_style1_max_mm": 4.7,
+          "annex_width_across_flats_s_mm": 8.0,
+          "annex_width_across_corners_e_approx_mm": 9.2,
+          "annex_height_type1_2_mm": 4.0,
+          "annex_height_type3_mm": 3.2
+        },
+        {
+          "thread": "M6",
+          "body_width_across_flats_s_mm": 10.0,
+          "body_width_across_corners_e_min_mm": 11.05,
+          "body_height_style1_max_mm": 5.2,
+          "annex_width_across_flats_s_mm": 10.0,
+          "annex_width_across_corners_e_approx_mm": 11.5,
+          "annex_height_type1_2_mm": 5.0,
+          "annex_height_type3_mm": 3.6
+        },
+        {
+          "thread": "M8",
+          "body_width_across_flats_s_mm": 13.0,
+          "body_width_across_corners_e_min_mm": 14.38,
+          "body_height_style1_max_mm": 6.8,
+          "annex_width_across_flats_s_mm": 13.0,
+          "annex_width_across_corners_e_approx_mm": 15.0,
+          "annex_height_type1_2_mm": 6.5,
+          "annex_height_type3_mm": 5.0
+        },
+        {
+          "thread": "M10",
+          "body_width_across_flats_s_mm": 16.0,
+          "body_width_across_corners_e_min_mm": 17.77,
+          "body_height_style1_max_mm": 8.4,
+          "annex_width_across_flats_s_mm": 17.0,
+          "annex_width_across_corners_e_approx_mm": 19.6,
+          "annex_height_type1_2_mm": 8.0,
+          "annex_height_type3_mm": 6.0
+        },
+        {
+          "thread": "M12",
+          "body_width_across_flats_s_mm": 18.0,
+          "body_width_across_corners_e_min_mm": 20.03,
+          "body_height_style1_max_mm": 10.8,
+          "annex_width_across_flats_s_mm": 19.0,
+          "annex_width_across_corners_e_approx_mm": 21.9,
+          "annex_height_type1_2_mm": 10.0,
+          "annex_height_type3_mm": 7.0
+        },
+        {
+          "thread": "M16",
+          "body_width_across_flats_s_mm": 24.0,
+          "body_width_across_corners_e_min_mm": 26.75,
+          "body_height_style1_max_mm": 14.8,
+          "annex_width_across_flats_s_mm": 24.0,
+          "annex_width_across_corners_e_approx_mm": 27.7,
+          "annex_height_type1_2_mm": 13.0,
+          "annex_height_type3_mm": 10.0
+        },
+        {
+          "thread": "M20",
+          "body_width_across_flats_s_mm": 30.0,
+          "body_width_across_corners_e_min_mm": 32.95,
+          "body_height_style1_max_mm": 18.0,
+          "annex_width_across_flats_s_mm": 30.0,
+          "annex_width_across_corners_e_approx_mm": 34.6,
+          "annex_height_type1_2_mm": 16.0,
+          "annex_height_type3_mm": 12.0
+        }
+      ],
+      "notes_ja": [
+        "系統を先に決める: M10・M12 は二面幅が本体16／18、附属書17／19と違う。図面・発注では「JIS B 1181 スタイル1」「1種」のように系統まで書き、スパナ・ソケットもその系統の二面幅で選ぶ。それ以外の呼びは二面幅が同じでも、高さは系統で違う（M20: スタイル1最大18.0、1種・2種16.0）。",
+        "対角 e の定義が系統で違う: 本体は最小値、附属書は基準寸法の二面幅から求めた約値。回転スペースや座ぐり径の確認では、使う系統の e をその定義のまま使う。",
+        "覚え方: 高さは 1種・2種で約0.8d（M10→8）、スタイル1で約0.9d、3種は約0.6dの薄型。3種は二重ナットの下側や狭い場所用で、単独で大きな軸力を受ける用途には使わない。",
+        "ボルト長さの目安: 部材の厚さ合計 ＋ 座金の厚さ ＋ ナットの高さ ＋ 余長2〜3山×ピッチ。これを市販の呼び長さに切り上げる。",
+        "1種は片面だけ面取りされているため、平らな面を部材側に向ける。2種・3種は両面面取りで向きはない。"
+      ]
+    },
+    {
+      "id": "tightening_torque_reference",
+      "title_ja": "締付けトルク目安（強度区分別）",
+      "category_ja": "ねじ・締結",
+      "premise_ja": "単位 N·m。前提: トルク係数 K = 0.20（乾燥・めっきなし相当）、目標軸力 = 保証荷重の75%（保証応力は8.8: M16以下580・M16を超える呼び600、10.9: 830、12.9: 970 MPa。この表で600 MPaになるのはM20だけ）、T = K·d·F。As は丸め前の計算値を使い（表の As 列は有効数字3桁に丸めた値）、トルクは小数1桁で示す。指定値がない場合の出発点であり、締付け仕様そのものではない。",
+      "derivation_ja": "As = π/4 × (d − 0.938194P)²（d: 呼び径、P: metric_coarse_thread のピッチ、丸め前の値）、F = 0.75 × 保証応力 × As、T = 0.20 × (d / 1000) × F。8.8の保証応力はM16以下580 MPa、M16超600 MPa（M16ちょうどは580 MPa側）。例 M20・8.8: As = 244.794…、T = 0.20 × 0.020 × (0.75 × 600 × 244.794…) = 440.629… → 440.6 N·m。例 M6・8.8: As = 20.123…、T = 0.20 × 0.006 × (0.75 × 580 × 20.123…) = 10.504… → 10.5 N·m。",
+      "columns": [
+        {
+          "key": "thread",
+          "label_ja": "呼び"
+        },
+        {
+          "key": "stress_area_mm2",
+          "label_ja": "As [mm²]"
+        },
+        {
+          "key": "class_8_8_nm",
+          "label_ja": "8.8"
+        },
+        {
+          "key": "class_10_9_nm",
+          "label_ja": "10.9"
+        },
+        {
+          "key": "class_12_9_nm",
+          "label_ja": "12.9"
+        }
+      ],
+      "rows": [
+        {
+          "thread": "M2",
+          "stress_area_mm2": 2.07,
+          "class_8_8_nm": 0.4,
+          "class_10_9_nm": 0.5,
+          "class_12_9_nm": 0.6
+        },
+        {
+          "thread": "M2.5",
+          "stress_area_mm2": 3.39,
+          "class_8_8_nm": 0.7,
+          "class_10_9_nm": 1.1,
+          "class_12_9_nm": 1.2
+        },
+        {
+          "thread": "M3",
+          "stress_area_mm2": 5.03,
+          "class_8_8_nm": 1.3,
+          "class_10_9_nm": 1.9,
+          "class_12_9_nm": 2.2
+        },
+        {
+          "thread": "M4",
+          "stress_area_mm2": 8.78,
+          "class_8_8_nm": 3.1,
+          "class_10_9_nm": 4.4,
+          "class_12_9_nm": 5.1
+        },
+        {
+          "thread": "M5",
+          "stress_area_mm2": 14.2,
+          "class_8_8_nm": 6.2,
+          "class_10_9_nm": 8.8,
+          "class_12_9_nm": 10.3
+        },
+        {
+          "thread": "M6",
+          "stress_area_mm2": 20.1,
+          "class_8_8_nm": 10.5,
+          "class_10_9_nm": 15.0,
+          "class_12_9_nm": 17.6
+        },
+        {
+          "thread": "M8",
+          "stress_area_mm2": 36.6,
+          "class_8_8_nm": 25.5,
+          "class_10_9_nm": 36.5,
+          "class_12_9_nm": 42.6
+        },
+        {
+          "thread": "M10",
+          "stress_area_mm2": 58.0,
+          "class_8_8_nm": 50.5,
+          "class_10_9_nm": 72.2,
+          "class_12_9_nm": 84.4
+        },
+        {
+          "thread": "M12",
+          "stress_area_mm2": 84.3,
+          "class_8_8_nm": 88.0,
+          "class_10_9_nm": 125.9,
+          "class_12_9_nm": 147.1
+        },
+        {
+          "thread": "M16",
+          "stress_area_mm2": 157.0,
+          "class_8_8_nm": 218.1,
+          "class_10_9_nm": 312.1,
+          "class_12_9_nm": 364.7
+        },
+        {
+          "thread": "M20",
+          "stress_area_mm2": 245.0,
+          "class_8_8_nm": 440.6,
+          "class_10_9_nm": 609.5,
+          "class_12_9_nm": 712.4
+        }
+      ],
+      "notes_ja": [
+        "潤滑すると同じトルクで軸力が増える（K が 0.20 → 0.15 程度になれば、同じ軸力に必要なトルクは約75%）。油・グリス・ねじロック剤の有無を前提に含めること。",
+        "アルミ等の軟らかいめねじ、薄板、樹脂相手ではボルト強度より相手側が先に負ける。この表のトルクをそのまま使わない。",
+        "メーカー指定トルク・図面指示がある場合はそちらが優先。"
+      ]
+    },
+    {
+      "id": "loosening_torque_ratio",
+      "title_ja": "締付け・緩みトルク比（理論値・μ前提）",
+      "category_ja": "ねじ・締結",
+      "premise_ja": "単位 N·m（比は %、リード角は °）。締付け直後で軸力が変わらない前提の理論計算で、規格値ではない。締付けトルクは tightening_torque_reference の強度区分8.8値（トルク係数 K = 0.20、目標軸力＝保証荷重の75%）。緩みトルク＝丸め前の締付けトルク×理論比で、小数1桁（表示値同士の積と0.1ずれる行がある）。理論比は、ねじ面・座面とも摩擦係数 μ が同じとして、締付け T = F[(d2/2)tan(φ+ρ′) + μ·rb]、緩め T = F[(d2/2)tan(ρ′−φ) + μ·rb] の比。φ はリード角（tanφ = P/(π·d2)、P は metric_coarse_thread のピッチ、d2 = d − 0.649519P）、ρ′ はねじ面摩擦角（tanρ′ = μ/cos30°）、rb は座面有効半径（キャップボルト頭部径 dk と通し穴2級径 dh から rb = (dk + dh)/4。dk は socket_head_cap_screw_counterbore、dh は bolt_clearance_hole）。μ = 0.15 の理論トルク係数は0.197〜0.225で、締付け列の K = 0.20 と概ね一致する（小径ほど大きい）。",
+      "supplementary_fields": [
+        {
+          "key": "pitch_diameter_d2_mm",
+          "definition_ja": "有効径 d2 = d − 0.649519P [mm]"
+        },
+        {
+          "key": "bearing_effective_radius_rb_mm",
+          "definition_ja": "座面有効半径 rb = (dk + dh)/4 [mm]（dk: キャップボルト頭部径、dh: 通し穴2級径）"
+        },
+        {
+          "key": "theoretical_torque_coefficient_mu_0_15",
+          "definition_ja": "μ = 0.15 の理論トルク係数 K = [(d2/2)tan(φ+ρ′) + μ·rb]/d"
+        }
+      ],
+      "derivation_ja": "比 = [(d2/2)tan(ρ′−φ) + μ·rb] / [(d2/2)tan(φ+ρ′) + μ·rb]。軸力 F は分子・分母で消えるため、比は強度区分・軸力によらない。例 M6・μ = 0.15: d2 = 5.350、φ = 3.40°、ρ′ = 9.83°、rb = (10.0 + 6.6)/4 = 4.15。締付け項 = 1.252 mm、緩み項 = 0.924 mm、比 = 0.738 → 73.8%。緩みトルク = 10.504…（丸め前の締付け）× 0.7380… = 7.752… → 7.8 N·m。リード角が小さい大径ほど比は1に近づく（M20: 79.3%）。μ が小さいほど比は下がる（潤滑時は緩みトルクが締付けに対して相対的に軽い）。",
+      "columns": [
+        {
+          "key": "thread",
+          "label_ja": "呼び"
+        },
+        {
+          "key": "lead_angle_deg",
+          "label_ja": "リード角 φ [°]"
+        },
+        {
+          "key": "tightening_torque_8_8_nm",
+          "label_ja": "締付け（8.8）[N·m]"
+        },
+        {
+          "key": "loosening_torque_mu_0_15_nm",
+          "label_ja": "緩み（μ=0.15）[N·m]"
+        },
+        {
+          "key": "loosening_ratio_mu_0_15_percent",
+          "label_ja": "比 μ=0.15 [%]"
+        },
+        {
+          "key": "loosening_ratio_mu_0_10_percent",
+          "label_ja": "比 μ=0.10 [%]"
+        },
+        {
+          "key": "loosening_ratio_mu_0_20_percent",
+          "label_ja": "比 μ=0.20 [%]"
+        }
+      ],
+      "rows": [
+        {
+          "thread": "M2",
+          "lead_angle_deg": 4.18,
+          "tightening_torque_8_8_nm": 0.4,
+          "loosening_torque_mu_0_15_nm": 0.3,
+          "loosening_ratio_mu_0_15_percent": 70.8,
+          "loosening_ratio_mu_0_10_percent": 59.7,
+          "loosening_ratio_mu_0_20_percent": 76.8,
+          "pitch_diameter_d2_mm": 1.74,
+          "bearing_effective_radius_rb_mm": 1.55,
+          "theoretical_torque_coefficient_mu_0_15": 0.225
+        },
+        {
+          "thread": "M2.5",
+          "lead_angle_deg": 3.71,
+          "tightening_torque_8_8_nm": 0.7,
+          "loosening_torque_mu_0_15_nm": 0.5,
+          "loosening_ratio_mu_0_15_percent": 72.8,
+          "loosening_ratio_mu_0_10_percent": 62.4,
+          "loosening_ratio_mu_0_20_percent": 78.5,
+          "pitch_diameter_d2_mm": 2.208,
+          "bearing_effective_radius_rb_mm": 1.85,
+          "theoretical_torque_coefficient_mu_0_15": 0.217
+        },
+        {
+          "thread": "M3",
+          "lead_angle_deg": 3.4,
+          "tightening_torque_8_8_nm": 1.3,
+          "loosening_torque_mu_0_15_nm": 1.0,
+          "loosening_ratio_mu_0_15_percent": 74.7,
+          "loosening_ratio_mu_0_10_percent": 64.8,
+          "loosening_ratio_mu_0_20_percent": 80.0,
+          "pitch_diameter_d2_mm": 2.675,
+          "bearing_effective_radius_rb_mm": 2.225,
+          "theoretical_torque_coefficient_mu_0_15": 0.216
+        },
+        {
+          "thread": "M4",
+          "lead_angle_deg": 3.6,
+          "tightening_torque_8_8_nm": 3.1,
+          "loosening_torque_mu_0_15_nm": 2.2,
+          "loosening_ratio_mu_0_15_percent": 73.1,
+          "loosening_ratio_mu_0_10_percent": 62.7,
+          "loosening_ratio_mu_0_20_percent": 78.7,
+          "pitch_diameter_d2_mm": 3.545,
+          "bearing_effective_radius_rb_mm": 2.875,
+          "theoretical_torque_coefficient_mu_0_15": 0.214
+        },
+        {
+          "thread": "M5",
+          "lead_angle_deg": 3.25,
+          "tightening_torque_8_8_nm": 6.2,
+          "loosening_torque_mu_0_15_nm": 4.6,
+          "loosening_ratio_mu_0_15_percent": 74.9,
+          "loosening_ratio_mu_0_10_percent": 65.1,
+          "loosening_ratio_mu_0_20_percent": 80.2,
+          "pitch_diameter_d2_mm": 4.48,
+          "bearing_effective_radius_rb_mm": 3.5,
+          "theoretical_torque_coefficient_mu_0_15": 0.209
+        },
+        {
+          "thread": "M6",
+          "lead_angle_deg": 3.4,
+          "tightening_torque_8_8_nm": 10.5,
+          "loosening_torque_mu_0_15_nm": 7.8,
+          "loosening_ratio_mu_0_15_percent": 73.8,
+          "loosening_ratio_mu_0_10_percent": 63.6,
+          "loosening_ratio_mu_0_20_percent": 79.3,
+          "pitch_diameter_d2_mm": 5.35,
+          "bearing_effective_radius_rb_mm": 4.15,
+          "theoretical_torque_coefficient_mu_0_15": 0.209
+        },
+        {
+          "thread": "M8",
+          "lead_angle_deg": 3.17,
+          "tightening_torque_8_8_nm": 25.5,
+          "loosening_torque_mu_0_15_nm": 19.2,
+          "loosening_ratio_mu_0_15_percent": 75.2,
+          "loosening_ratio_mu_0_10_percent": 65.5,
+          "loosening_ratio_mu_0_20_percent": 80.4,
+          "pitch_diameter_d2_mm": 7.188,
+          "bearing_effective_radius_rb_mm": 5.5,
+          "theoretical_torque_coefficient_mu_0_15": 0.207
+        },
+        {
+          "thread": "M10",
+          "lead_angle_deg": 3.03,
+          "tightening_torque_8_8_nm": 50.5,
+          "loosening_torque_mu_0_15_nm": 38.3,
+          "loosening_ratio_mu_0_15_percent": 75.9,
+          "loosening_ratio_mu_0_10_percent": 66.4,
+          "loosening_ratio_mu_0_20_percent": 81.0,
+          "pitch_diameter_d2_mm": 9.026,
+          "bearing_effective_radius_rb_mm": 6.75,
+          "theoretical_torque_coefficient_mu_0_15": 0.204
+        },
+        {
+          "thread": "M12",
+          "lead_angle_deg": 2.94,
+          "tightening_torque_8_8_nm": 88.0,
+          "loosening_torque_mu_0_15_nm": 67.0,
+          "loosening_ratio_mu_0_15_percent": 76.2,
+          "loosening_ratio_mu_0_10_percent": 66.8,
+          "loosening_ratio_mu_0_20_percent": 81.2,
+          "pitch_diameter_d2_mm": 10.863,
+          "bearing_effective_radius_rb_mm": 7.875,
+          "theoretical_torque_coefficient_mu_0_15": 0.201
+        },
+        {
+          "thread": "M16",
+          "lead_angle_deg": 2.48,
+          "tightening_torque_8_8_nm": 218.1,
+          "loosening_torque_mu_0_15_nm": 172.8,
+          "loosening_ratio_mu_0_15_percent": 79.2,
+          "loosening_ratio_mu_0_10_percent": 70.8,
+          "loosening_ratio_mu_0_20_percent": 83.7,
+          "pitch_diameter_d2_mm": 14.701,
+          "bearing_effective_radius_rb_mm": 10.375,
+          "theoretical_torque_coefficient_mu_0_15": 0.197
+        },
+        {
+          "thread": "M20",
+          "lead_angle_deg": 2.48,
+          "tightening_torque_8_8_nm": 440.6,
+          "loosening_torque_mu_0_15_nm": 349.3,
+          "loosening_ratio_mu_0_15_percent": 79.3,
+          "loosening_ratio_mu_0_10_percent": 70.8,
+          "loosening_ratio_mu_0_20_percent": 83.7,
+          "pitch_diameter_d2_mm": 18.376,
+          "bearing_effective_radius_rb_mm": 13.0,
+          "theoretical_torque_coefficient_mu_0_15": 0.198
+        }
+      ],
+      "notes_ja": [
+        "緩みトルクが締付けトルクの7割台（μ = 0.15 で70.8〜79.3%）なのは正常で、軸力が抜けた証拠ではない。ねじのリード分だけ、緩める方が軽い。",
+        "加振・温度サイクル試験後の残留確認では、締付けトルクとの比ではなく、同じ条件（同じロット・座面・工具・トルク）で締めた対照品の緩みトルクとの比で見る。対照品は試験品とは別に用意し、試験品を一度緩めて締め直さない（座面がなじんで摩擦条件が変わり、量産品と別物になる）。合いマークのずれも併せて確認するが、マークが動いていなくても軸力は抜けていることがある。",
+        "実測値は静止摩擦、座面のなじみ、潤滑・めっき・ねじロック剤で変わる。μ が小さいほど比は下がり、μ = 0.10 では59.7〜70.8%、μ = 0.20 では76.8〜83.7%。前提の μ なしに比だけを引用しない。",
+        "座面はキャップボルト頭部を前提にした。六角ボルトや座金使用では座面径が変わり、rb/d が0.55〜0.75の範囲で動くと比は3〜5ポイント程度動く。座面が大きいほど比は1に近づく。",
+        "残留率の合否基準に使える公的な値は確認できていない。対照品基準で自社データを蓄積して決める。"
+      ]
+    },
+    {
+      "id": "fit_tolerance_h7",
+      "title_ja": "はめあい許容差：穴 H7 と軸 g6〜p6",
+      "category_ja": "公差・仕上げ",
+      "premise_ja": "単位 µm。「上の許容差 / 下の許容差」。区分は「下の値を超え、上の値以下」。大文字が穴、小文字が軸。",
+      "columns": [
+        {
+          "key": "nominal_range_mm",
+          "label_ja": "基準寸法 [mm]"
+        },
+        {
+          "key": "hole_H7_um",
+          "label_ja": "穴 H7"
+        },
+        {
+          "key": "shaft_g6_um",
+          "label_ja": "軸 g6"
+        },
+        {
+          "key": "shaft_h6_um",
+          "label_ja": "軸 h6"
+        },
+        {
+          "key": "shaft_k6_um",
+          "label_ja": "軸 k6"
+        },
+        {
+          "key": "shaft_m6_um",
+          "label_ja": "軸 m6"
+        },
+        {
+          "key": "shaft_p6_um",
+          "label_ja": "軸 p6"
+        }
+      ],
+      "rows": [
+        {
+          "nominal_range_mm": "6 を超え 10 以下",
+          "hole_H7_um": "+15 / 0",
+          "shaft_g6_um": "−5 / −14",
+          "shaft_h6_um": "0 / −9",
+          "shaft_k6_um": "+10 / +1",
+          "shaft_m6_um": "+15 / +6",
+          "shaft_p6_um": "+24 / +15"
+        },
+        {
+          "nominal_range_mm": "10 を超え 18 以下",
+          "hole_H7_um": "+18 / 0",
+          "shaft_g6_um": "−6 / −17",
+          "shaft_h6_um": "0 / −11",
+          "shaft_k6_um": "+12 / +1",
+          "shaft_m6_um": "+18 / +7",
+          "shaft_p6_um": "+29 / +18"
+        },
+        {
+          "nominal_range_mm": "18 を超え 30 以下",
+          "hole_H7_um": "+21 / 0",
+          "shaft_g6_um": "−7 / −20",
+          "shaft_h6_um": "0 / −13",
+          "shaft_k6_um": "+15 / +2",
+          "shaft_m6_um": "+21 / +8",
+          "shaft_p6_um": "+35 / +22"
+        },
+        {
+          "nominal_range_mm": "30 を超え 50 以下",
+          "hole_H7_um": "+25 / 0",
+          "shaft_g6_um": "−9 / −25",
+          "shaft_h6_um": "0 / −16",
+          "shaft_k6_um": "+18 / +2",
+          "shaft_m6_um": "+25 / +9",
+          "shaft_p6_um": "+42 / +26"
+        },
+        {
+          "nominal_range_mm": "50 を超え 80 以下",
+          "hole_H7_um": "+30 / 0",
+          "shaft_g6_um": "−10 / −29",
+          "shaft_h6_um": "0 / −19",
+          "shaft_k6_um": "+21 / +2",
+          "shaft_m6_um": "+30 / +11",
+          "shaft_p6_um": "+51 / +32"
+        }
+      ],
+      "notes_ja": [
+        "最大すきま = 穴の上の許容差 − 軸の下の許容差。最小すきま = 穴の下の許容差 − 軸の上の許容差。負になればその絶対値がしめしろ。",
+        "例 φ25 H7/g6: すきま 7〜41 µm。φ25 H7/p6: しめしろ 1〜35 µm。",
+        "表面処理後の寸法か、処理前の寸法かで結果が変わる。図面指示を確認する。"
+      ]
+    },
+    {
+      "id": "fit_usage",
+      "title_ja": "はめあいの選び方（穴基準 H7）",
+      "category_ja": "公差・仕上げ",
+      "premise_ja": "φ25 でのすきま・しめしろを例示（単位 µm）。寸法が変われば値は変わるため、前表で計算し直すこと。",
+      "supplementary_fields": [
+        {
+          "key": "clearance_min_um",
+          "definition_ja": "φ25での最小すきま [µm]。負の場合は絶対値が最大しめしろ"
+        },
+        {
+          "key": "clearance_max_um",
+          "definition_ja": "φ25での最大すきま [µm]。負の場合は絶対値が最小しめしろ"
+        }
+      ],
+      "derivation_ja": "最大すきま = 穴H7の上の許容差 − 軸の下の許容差、最小すきま = 穴H7の下の許容差 − 軸の上の許容差（φ25、fit_tolerance_h7 の18〜30区分）。js6 は ±IT6/2（IT6 = 13 µm）。",
+      "columns": [
+        {
+          "key": "fit",
+          "label_ja": "はめあい"
+        },
+        {
+          "key": "type",
+          "label_ja": "種類"
+        },
+        {
+          "key": "clearance_at_d25_um",
+          "label_ja": "φ25 での状態"
+        },
+        {
+          "key": "typical_use",
+          "label_ja": "用途の例"
+        }
+      ],
+      "rows": [
+        {
+          "fit": "H7/g6",
+          "type": "すきまばめ",
+          "clearance_at_d25_um": "すきま 7.0〜41.0",
+          "typical_use": "精密にすべる・回る。ガイドピン、スライド軸、抜き差しする位置決めピン",
+          "clearance_min_um": 7.0,
+          "clearance_max_um": 41.0
+        },
+        {
+          "fit": "H7/h6",
+          "type": "すきまばめ",
+          "clearance_at_d25_um": "すきま 0.0〜34.0",
+          "typical_use": "手で組める位置決め。インロー、ブッシュ",
+          "clearance_min_um": 0.0,
+          "clearance_max_um": 34.0
+        },
+        {
+          "fit": "H7/js6",
+          "type": "中間ばめ",
+          "clearance_at_d25_um": "すきま最大27.5 / しめしろ最大6.5",
+          "typical_use": "木づちで組む程度。ハブ、歯車の位置決め",
+          "clearance_min_um": -6.5,
+          "clearance_max_um": 27.5
+        },
+        {
+          "fit": "H7/k6",
+          "type": "中間ばめ",
+          "clearance_at_d25_um": "すきま最大19.0 / しめしろ最大15.0",
+          "typical_use": "カップリング、転がり軸受内輪（回転荷重）",
+          "clearance_min_um": -15.0,
+          "clearance_max_um": 19.0
+        },
+        {
+          "fit": "H7/m6",
+          "type": "中間ばめ",
+          "clearance_at_d25_um": "すきま最大13.0 / しめしろ最大21.0",
+          "typical_use": "抜けてほしくない歯車、重荷重の軸受内輪",
+          "clearance_min_um": -21.0,
+          "clearance_max_um": 13.0
+        },
+        {
+          "fit": "H7/p6",
+          "type": "しまりばめ",
+          "clearance_at_d25_um": "しめしろ 1.0〜35.0",
+          "typical_use": "軽圧入。ブッシュ圧入、抜かない位置決めピン",
+          "clearance_min_um": -35.0,
+          "clearance_max_um": -1.0
+        }
+      ],
+      "notes_ja": [
+        "中間ばめは「ほどよく固い」ではなく、公差内の組合せで緩くも圧入にもなるという意味。保持力が必要なら最小しめしろ、割れ・変形は最大しめしろで確認する。",
+        "トルク伝達を圧入だけに頼る場合は、キー・ピン等の併用を検討する。"
+      ]
+    },
+    {
+      "id": "surface_roughness",
+      "title_ja": "表面粗さ Ra・Rz と旧三角記号",
+      "category_ja": "公差・仕上げ",
+      "premise_ja": "単位 µm（カットオフのみ mm）。Rz は Ra の約4倍を目安として並べた区分対応であり、換算式ではない。",
+      "columns": [
+        {
+          "key": "ra_um",
+          "label_ja": "Ra"
+        },
+        {
+          "key": "rz_guide_um",
+          "label_ja": "Rz 目安"
+        },
+        {
+          "key": "triangle_symbol",
+          "label_ja": "旧三角記号"
+        },
+        {
+          "key": "cutoff_mm",
+          "label_ja": "カットオフ λc"
+        }
+      ],
+      "rows": [
+        {
+          "ra_um": 0.1,
+          "rz_guide_um": 0.4,
+          "triangle_symbol": "▽▽▽▽",
+          "cutoff_mm": 0.8
+        },
+        {
+          "ra_um": 0.2,
+          "rz_guide_um": 0.8,
+          "triangle_symbol": "▽▽▽▽",
+          "cutoff_mm": 0.8
+        },
+        {
+          "ra_um": 0.4,
+          "rz_guide_um": 1.6,
+          "triangle_symbol": "▽▽▽",
+          "cutoff_mm": 0.8
+        },
+        {
+          "ra_um": 0.8,
+          "rz_guide_um": 3.2,
+          "triangle_symbol": "▽▽▽",
+          "cutoff_mm": 0.8
+        },
+        {
+          "ra_um": 1.6,
+          "rz_guide_um": 6.3,
+          "triangle_symbol": "▽▽▽",
+          "cutoff_mm": 0.8
+        },
+        {
+          "ra_um": 3.2,
+          "rz_guide_um": 12.5,
+          "triangle_symbol": "▽▽",
+          "cutoff_mm": 2.5
+        },
+        {
+          "ra_um": 6.3,
+          "rz_guide_um": 25.0,
+          "triangle_symbol": "▽▽",
+          "cutoff_mm": 2.5
+        },
+        {
+          "ra_um": 12.5,
+          "rz_guide_um": 50.0,
+          "triangle_symbol": "▽",
+          "cutoff_mm": 8.0
+        },
+        {
+          "ra_um": 25.0,
+          "rz_guide_um": 100.0,
+          "triangle_symbol": "▽",
+          "cutoff_mm": 8.0
+        }
+      ],
+      "notes_ja": [
+        "Ra と Rz は式で換算できない。同じ Ra でも山谷の形で Rz は変わる。シール面・すべり面など傷が問題になる面は Rz でも指示する。",
+        "2001年より前の図面の「Rz」は十点平均粗さ（現 Rzjis）で、現行の Rz（最大高さ）とは別物。旧図面では年代を確認する。",
+        "三角記号は現行 JIS の指示方法にはない。古い図面を読むための対応表として使う。"
+      ]
+    },
+    {
+      "id": "awg_wire",
+      "title_ja": "sq と AWG の対応・許容電流（KIV）",
+      "category_ja": "電気",
+      "premise_ja": "sq（公称断面積 mm²）から、断面積が最も近いAWGと許容電流を引く表。sqとAWGは系列が違うため対応は近似で、AWG側の断面積はsqに対して−5.5〜+9.7%ずれる（差は補助キー awg_area_difference_percent）。AWG断面積は有効数字3桁に丸めて示す。許容電流はフジクラ・ダイヤケーブルのKIV電線（600V電気機器用ビニル絶縁電線、導体最高許容温度60℃）カタログ値で、周囲温度30℃・気中1条の条件。KIV一般値ではなく、同じKIVでもメーカーで値が割れる: 太陽ケーブルテックは同条件で0.75 sq以上が6.0〜22.7%大きく（2 sq: 27 A対22 A、1.25 sq: 19 A対16 A）、0.5 sqだけ9 A対9.5 Aと小さい。表の値は0.75 sq以上で保守側。同じsqでも電線の種類でも値が変わり、IVより線は2 sqで27 A、5.5 sqで49 A。管内・ダクト・束ね配線や周囲温度が30℃を超える場合は電流減少係数を掛けるため、この値をそのまま使わない。銅抵抗はsq側の公称断面積から求めた銅・20℃の概算（ρ = 0.01724 Ω·mm²/m）で、メーカーの最大導体抵抗より小さい。",
+      "supplementary_fields": [
+        {
+          "key": "awg_diameter_mm",
+          "definition_ja": "対応AWGの単線導体径 [mm]（定義値）"
+        },
+        {
+          "key": "awg_area_difference_percent",
+          "definition_ja": "AWG断面積のsqに対する差 = (AWG断面積 / sq − 1) × 100 [%]。正はAWGの方が太い"
+        }
+      ],
+      "derivation_ja": "AWG導体径 = 0.127 × 92^((36−n)/39) mm（n: AWG番号）、AWG断面積 = πd²/4 を有効数字3桁に丸める（例 AWG 16: 1.308… → 1.31 mm²）、対応AWGは断面積がsqに最も近い偶数番、銅抵抗 = 0.01724 × 1000 / sq Ω/km。許容電流は計算値ではなくフジクラ・ダイヤケーブルのKIVカタログ値（周囲温度30℃・気中1条）。メーカー間で割れるため一般値として扱わない。",
+      "columns": [
+        {
+          "key": "nominal_area_sq_mm2",
+          "label_ja": "sq [mm²]"
+        },
+        {
+          "key": "corresponding_awg",
+          "label_ja": "対応AWG（近似）"
+        },
+        {
+          "key": "awg_area_mm2",
+          "label_ja": "AWG断面積 [mm²]"
+        },
+        {
+          "key": "allowable_current_kiv_a",
+          "label_ja": "許容電流 KIV・フジクラ [A]"
+        },
+        {
+          "key": "copper_resistance_ohm_km",
+          "label_ja": "銅抵抗 [Ω/km]"
+        }
+      ],
+      "rows": [
+        {
+          "nominal_area_sq_mm2": 0.5,
+          "corresponding_awg": 20,
+          "awg_area_mm2": 0.518,
+          "allowable_current_kiv_a": 9.5,
+          "copper_resistance_ohm_km": 34.5,
+          "awg_diameter_mm": 0.812,
+          "awg_area_difference_percent": 3.5
+        },
+        {
+          "nominal_area_sq_mm2": 0.75,
+          "corresponding_awg": 18,
+          "awg_area_mm2": 0.823,
+          "allowable_current_kiv_a": 12,
+          "copper_resistance_ohm_km": 23.0,
+          "awg_diameter_mm": 1.024,
+          "awg_area_difference_percent": 9.7
+        },
+        {
+          "nominal_area_sq_mm2": 1.25,
+          "corresponding_awg": 16,
+          "awg_area_mm2": 1.31,
+          "allowable_current_kiv_a": 16,
+          "copper_resistance_ohm_km": 13.8,
+          "awg_diameter_mm": 1.291,
+          "awg_area_difference_percent": 4.7
+        },
+        {
+          "nominal_area_sq_mm2": 2,
+          "corresponding_awg": 14,
+          "awg_area_mm2": 2.08,
+          "allowable_current_kiv_a": 22,
+          "copper_resistance_ohm_km": 8.62,
+          "awg_diameter_mm": 1.628,
+          "awg_area_difference_percent": 4.0
+        },
+        {
+          "nominal_area_sq_mm2": 3.5,
+          "corresponding_awg": 12,
+          "awg_area_mm2": 3.31,
+          "allowable_current_kiv_a": 33,
+          "copper_resistance_ohm_km": 4.93,
+          "awg_diameter_mm": 2.053,
+          "awg_area_difference_percent": -5.5
+        },
+        {
+          "nominal_area_sq_mm2": 5.5,
+          "corresponding_awg": 10,
+          "awg_area_mm2": 5.26,
+          "allowable_current_kiv_a": 45,
+          "copper_resistance_ohm_km": 3.13,
+          "awg_diameter_mm": 2.588,
+          "awg_area_difference_percent": -4.3
+        },
+        {
+          "nominal_area_sq_mm2": 8,
+          "corresponding_awg": 8,
+          "awg_area_mm2": 8.37,
+          "allowable_current_kiv_a": 57,
+          "copper_resistance_ohm_km": 2.15,
+          "awg_diameter_mm": 3.264,
+          "awg_area_difference_percent": 4.6
+        },
+        {
+          "nominal_area_sq_mm2": 14,
+          "corresponding_awg": 6,
+          "awg_area_mm2": 13.3,
+          "allowable_current_kiv_a": 83,
+          "copper_resistance_ohm_km": 1.23,
+          "awg_diameter_mm": 4.115,
+          "awg_area_difference_percent": -5.0
+        }
+      ],
+      "notes_ja": [
+        "対応は近似: 3.5 sq（AWG 12 = 3.31 mm²）・5.5 sq（AWG 10 = 5.26 mm²）・14 sq（AWG 6 = 13.3 mm²）はAWG側が細い。AWG指定の機器・端子にsq電線を使う場合は、断面積の大小ではなく端子・圧着スリーブの適用範囲（mm²とAWGの両方）で確認する。",
+        "許容電流は条件付き: 周囲温度30℃・気中1条のフジクラ・ダイヤケーブルKIVカタログ値。同一管・ダクトに複数本収める場合は電流減少係数（例: 3本以下0.70、7〜15本0.49）が掛かり、周囲温度40℃では0.82、50℃では0.58になる。盤内・機器内でも束ね方と放熱で条件が変わるため、最終的には使う電線のメーカー資料と適用規格で確認する。",
+        "メーカー・種類で違う: 太陽ケーブルテックのKIVは同条件で0.75 sq以上が表より6.0〜22.7%大きく（2 sq: 27 A対22 A）、0.5 sqだけ9 A対9.5 Aと小さい。IVより線も2 sqで27 A・5.5 sqで49 A、耐熱75℃のHIV／H-KIVはさらに大きい。許容電流だけ見て細くする前に、絶縁体の耐熱温度と用途（機器内配線か一般配線か）をそろえる。",
+        "電圧降下の概算: ΔV = I × R × L（R は銅抵抗 Ω/km を km 換算、往復なら L は2倍）。許容電流以内でも、長距離では電圧降下で太さが決まることがある。AWGは数字が小さいほど太く、3番下がると断面積は約2倍になる。"
+      ]
+    }
+  ]
+}
